@@ -58,3 +58,7 @@
   margin-left: auto;
   margin-right: auto;
 }
+
+/* Thumbnails in the tag-building tools and supplies tables (main.py). Each
+   links to the full-size image. */
+.md-typeset img.materials-thumb { max-height: 3rem; width: auto; }

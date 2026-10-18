@@ -115,13 +115,13 @@ The process of assembling tags includes soldering on batteries and applying insu
 
 <div  class="clearfix"><img  src="images/maskingtape.png#floatright"  alt="Masking Tape"  width=30%>
 
-**Masking Taper**  During the coating process we use 6mm Scotch Masking Tape 233 to protect the contacts from the coating.  This is an automotive paint masking tape that bonds well, removes easily, and is compatible with various solvents.
+**Masking Taper**  During the coating process we use Scotch Performance Masking Tape 233+, in 3 mm and 6 mm widths, to protect the contacts from the coating.  This is an automotive paint masking tape that bonds well, removes easily, and is compatible with various solvents.
 
 </div>
 
 <div  class="clearfix"><img  src="images/floralwire.png#floatright"  alt="FLoral Wire"  width=15%>
 
-**Floral Wire**  We use 24 gauge floral wire to make disposable hangers for the tags for use during the coating process.  This is soft, easily bendable wire.
+**Floral Wire**  We use precut 22 or 24 gauge floral wire to make disposable hangers for the tags for use during the coating process.  This is soft, easily bendable wire.
 
 </div>
 

@@ -13,6 +13,8 @@ place however many assembly steps use it. Columns:
     part_number  supplier's part number; blank renders as TBD
     url          supplier page, or a site-relative link to a page that
                  explains how to make the item
+    image        file name in IMAGES; shown as a thumbnail that links to
+                 the full-size image
 
 Macros only run on pages that set `render_macros: true` in front matter.
 """
@@ -21,6 +23,9 @@ import csv
 from pathlib import Path
 
 MATERIALS = Path(__file__).parent / "docs/userguides/fabrication/materials.csv"
+# Relative to the CSV, which sits beside the page that renders it, so the same
+# path works as a link from that page.
+IMAGES = "Tools/images"
 KINDS = ("tool", "supply")
 
 
@@ -31,6 +36,8 @@ def _load():
         if row["kind"] not in KINDS:
             raise ValueError(f"{MATERIALS.name}: {row['item']!r} has unknown kind {row['kind']!r}")
         row["steps"] = row["steps"].split()
+        if row["image"] and not (MATERIALS.parent / IMAGES / row["image"]).is_file():
+            raise ValueError(f"{MATERIALS.name}: {row['item']!r} image {row['image']!r} not in {IMAGES}")
     return rows
 
 
@@ -44,6 +51,13 @@ def _table(headings, rows):
     return "\n".join(lines)
 
 
+def _thumb(row):
+    if not row["image"]:
+        return ""
+    src = f"{IMAGES}/{row['image']}"
+    return f"[![{row['item']}]({src}){{ .materials-thumb loading=lazy }}]({src})"
+
+
 def define_env(env):
     @env.macro
     def materials(step):
@@ -51,16 +65,20 @@ def define_env(env):
         items = [r for r in _load() if str(step) in r["steps"]]
         if not items:
             raise ValueError(f"no rows for step {step} in {MATERIALS.name}")
-        return _table(["Item", "Kind", "Comment"], [[r["item"], r["kind"], r["comment"]] for r in items])
+        return _table(
+            ["Item", "Image", "Kind", "Comment"],
+            [[r["item"], _thumb(r), r["kind"], r["comment"]] for r in items],
+        )
 
     @env.macro
     def materials_table():
         """Every tool and supply, with the steps that use it and its sourcing."""
         return _table(
-            ["Item", "Kind", "Steps", "Spec", "Supplier", "Part number", "URL"],
+            ["Item", "Image", "Kind", "Steps", "Spec", "Supplier", "Part number", "URL"],
             [
                 [
                     r["item"],
+                    _thumb(r),
                     r["kind"],
                     ", ".join(r["steps"]),
                     r["spec"],
