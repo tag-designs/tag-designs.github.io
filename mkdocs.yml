@@ -74,6 +74,11 @@ markdown_extensions:
 
 plugins:
   - search
+  # Renders the tag-building tools and supplies from a CSV; see main.py.
+  # Opt-in per page (render_macros: true) so {{ in ordinary content, such
+  # as a code sample, is never taken for a template.
+  - macros:
+      render_by_default: false
   # building/overview/ and building/software/ described host build steps the
   # software repository now documents itself. Their URLs may be cited, so they
   # redirect to the page that dispatches to the right repository.
@@ -120,6 +125,7 @@ nav:
       - Tag Assembly:
         - Overview: userguides/fabrication/index.md
         - Tools and Supplies: userguides/fabrication/Tools/index.md
+        - Tag Building (wip): userguides/fabrication/tag_building.md
     - Tag Architecture:
       - Overview: architecture/index.md
       - Hardware Architecture: architecture/hardware.md
