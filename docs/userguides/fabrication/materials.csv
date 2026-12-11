@@ -1,12 +1,12 @@
 item,kind,steps,spec,comment,supplier,part_number,url,image
 Diagonal cutters (small),tool,2,,,,,,dykes.png
 Drying rack,tool,2,,,,,,
-Fine flat needle file,tool,1,,,,,,
-Food dehydrator with silicone mats,tool,2 4,,,,,,
+Fine flat needle file,tool,1,,or fine emory board,,,,needle_file.jpg
+Food dehydrator with silicone mats,tool,2 4,,,,,,dehydrator.jpg
 "Microscope (boom, zoom)",tool,4,,,,,,boommicroscope.png
 Needle-nose pliers (small),tool,2,,,,,,needlenose.png
 Optivisor (glass lenses),tool,1 2 4,,optional in step 1,Donegan,,,optivisor.png
-P-touch label maker (TZe),tool,1,,,Brother,,,
+P-touch label maker (TZe),tool,1,,,Brother,,,ptouch.png
 Place to hang batteries,tool,3,,,,,,
 Programming and test software,tool,1 5,,,Tag Designs,,,
 Programming base with correct adapter,tool,1 5,,,Tag Designs,—,Tools/index.md#assembly-of-bases-and-chargers,
@@ -14,25 +14,25 @@ Programming base with correct adapter,tool,1 5,,,Tag Designs,—,Tools/index.md#
 Soldering station with fine tip,tool,4,,,Hakko,FX-951 with T15-IL tip,,solderingstation.png
 Spreadsheet,tool,5,,,—,—,,
 "Tweezers, ceramic tip",tool,1 3,,,Amazon,,,ceramic.png
-"Tweezers, fine point (ESD-14 style, set)",tool,1 2,"fine point, but buy a set",,,ESD-14,,
+"Tweezers, fine point (ESD-14 style, set)",tool,1 2,"fine point, but buy a set",,,ESD-14,,esd14.jpg
 X-Acto knife (#1),tool,2 3,,,X-Acto,,,xacto.png
 "Acetone, 99.9% (nail polish remover)",supply,3,,,,,,
 Binary image,supply,1,,,Tag Designs,,,
 "Coating, 25 ml",supply,4,,,MG Chemicals,832FXT,,
-Disposable medicine cups,supply,3 4,,,,,,
+Disposable medicine cups,supply,3 4,1 oz,,,,,medicine_cup.png
 Disposable touch-up paint brushes,supply,4,,,,,,
 Flat wooden coffee stirrers,supply,1 4,,,,,,stirrers.png
 "Floral stem wire, 22 or 24 gauge",supply,2,precut pieces,disposable hangers for the tags while the coating dries,,,,floralwire.png
 Flux cleaner,supply,4,,,,,,fluxremover.png
 Flux pen,supply,4,,,,,,flux.png
 "Green masking tape, 3 mm (1/8"")",supply,2 3 4,"Scotch Performance Masking Tape 233+, 3 mm x 55 m",,3M,26343,,maskingtape.png
-"Green masking tape, 6 mm (1/4"")",supply,2,"Scotch Performance Masking Tape 233+, 6 mm",,3M,,,maskingtape.png
 "Isopropyl alcohol, 99.9%",supply,2,,,,,,
 Liquid tape,supply,3,,,,,,
 "Mixing tips, 25 ml",supply,4,spares,,MG Chemicals,,,
 Nitrile gloves,supply,2 4,,,,,,
-Rubber end caps,supply,2,,for protecting the pressure sensor,,,,
+Rubber end caps,supply,2,,for protecting the pressure sensor,,,,end_caps.jpg
 "Solder, 0.3 mm",supply,4,,,,,,solder.png
 Solder wick,supply,4,,,,,,
 "TZe tape, black with white letters",supply,1,"prefer narrow, but it will be cut down anyway",,Brother,,,
-Urethane coating,supply,2,,,MG Chemicals,4223F,,coating.png
+Urethane coating,supply,2,,,MG Chemicals,4223F,,4223f.jpg
+Pin Vise and 1mm drill bit,tool,2,,,,,,pinvise.png
