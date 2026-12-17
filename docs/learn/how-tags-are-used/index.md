@@ -27,7 +27,7 @@ tags to how they are set up, follows from that.
 ![A dark-eyed junco held in the hand, seen from above, with a tag on its back](images/junco-with-tag.jpg){ width="480" }
 
 *A dark-eyed junco wearing a tag. The tag sits on the bird's back, mostly
-hidden by its feathers; the label on top identifies the tag.*
+hidden by its feathers; the label on top identifies the tag.* Photo: Adam Fudickar.
 
 The same tools are used for every tag type: a charger, a base that connects a
 tag to a computer, **Tag Monitor** to configure and download, and **Tag View**
