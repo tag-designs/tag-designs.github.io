@@ -1,4 +1,5 @@
 ---
+render_macros: true
 description: >-
   PresTag: an ultralight archival barometric pressure and temperature logger
   for songbirds, used to recover flight altitude and climb and descent
@@ -86,21 +87,9 @@ The sample period and the cell decide it. At periods shorter than about half
 a minute the memory fills first, whichever cell is fitted; at longer periods
 the 5.5 mAh cell runs down first.
 
-<!-- Copied from the PresTag run-time table in the software user guide's Tag
-     Monitor page, which is generated from embedded/tags/PresTag/endurance.toml
-     in the software repository. Update this when that table changes. -->
+{{ endurance_table("PresTag", drop=["Current while logging"]) }}
 
-| Setting | Battery, 5.5 mAh cell | Battery, 11 mAh cell | Memory |
-| --- | --- | --- | --- |
-| 60 s period (default) | 560–630 days | 1100–1300 days | 730 days |
-| 30 s period | 340–370 days | 690–740 days | 360 days |
-| 20 s period | 250–260 days | 500–520 days | 240 days |
-| 20 s, high resolution | 250–260 days | 500–520 days | 190 days |
-| 30 s, low noise | 240–250 days | 480–510 days | 360 days |
-| 20 s, low noise | 170–180 days | 340–350 days | 240 days |
-
-Measured on firmware fw-v0.9. Battery figures use the cell's nominal
-capacity, so they are an upper bound. Tag Monitor's **Run Time** estimate
+Tag Monitor's **Run Time** estimate
 gives the figures for any configuration.
 
 ## Using one

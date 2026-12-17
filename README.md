@@ -17,6 +17,16 @@ That is the whole toolchain: Python and two pip packages. `--strict` turns a
 bad internal link or a page missing from `nav` into a failure rather than a
 warning.
 
+The tag family pages' run-time tables are not kept here: `main.py` reads
+them at build time from the software user guide's published
+`data/endurance-tables.json`, which the software repo generates from its
+`endurance.toml` files. To build offline, or against a change not yet
+published, point `ENDURANCE_TABLES` at a local copy:
+
+```sh
+ENDURANCE_TABLES=../software/host/docs/src/data/endurance-tables.json mkdocs serve
+```
+
 Through CMake, matching the rest of the project:
 
 ```sh

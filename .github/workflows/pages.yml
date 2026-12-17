@@ -7,6 +7,11 @@ name: Build and deploy Pages
 on:
   push:
     branches: [main]
+  # The tag family pages' run-time tables are read at build time from the
+  # software user guide (see main.py), so they change without a push here.
+  # A weekly rebuild picks them up; it runs an hour before the link check.
+  schedule:
+    - cron: "23 6 * * 1"
   workflow_dispatch:
     inputs:
       deploy:
@@ -25,8 +30,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      # A push to main always publishes; a manual run only if asked.
-      PUBLISH: ${{ github.event_name == 'push' || inputs.deploy }}
+      # A push to main and the weekly rebuild always publish; a manual run
+      # only if asked.
+      PUBLISH: ${{ github.event_name == 'push' || github.event_name == 'schedule' || inputs.deploy }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -76,7 +82,7 @@ jobs:
           path: site
 
   deploy:
-    if: ${{ github.event_name == 'push' || inputs.deploy }}
+    if: ${{ github.event_name == 'push' || github.event_name == 'schedule' || inputs.deploy }}
     runs-on: ubuntu-latest
     needs: build
     permissions:

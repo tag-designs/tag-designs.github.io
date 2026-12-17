@@ -1,13 +1,25 @@
-"""mkdocs-macros module: renders the tag-building tools and supplies tables.
+"""mkdocs-macros module: renders the tag-building tools and supplies tables,
+and the tag families' run-time tables.
 
 docs/use/get-tags/materials.yaml is the single source for every tool
 and supply. Each item is one entry, so a supplier or part number is fixed in
 one place however many assembly steps use it. The file's header documents the
 fields, and the page links to the file itself for readers who want the list.
 
+The run-time tables come from the software repo, which generates them from
+embedded/tags/*/endurance.toml and publishes them with its user guide as
+data/endurance-tables.json; the same tables appear in its Tag Monitor guide.
+Set ENDURANCE_TABLES to a local path or another URL to build against an
+unpublished copy, for example the software checkout's
+host/docs/src/data/endurance-tables.json.
+
 Macros only run on pages that set `render_macros: true` in front matter.
 """
 
+import functools
+import json
+import os
+import urllib.request
 from pathlib import Path
 
 import yaml
@@ -16,6 +28,10 @@ MATERIALS = Path(__file__).parent / "docs/use/get-tags/materials.yaml"
 # Relative to the YAML, which sits beside the page that renders it, so the
 # same path works as a link from that page.
 IMAGES = "tools/images"
+ENDURANCE_TABLES = os.environ.get(
+    "ENDURANCE_TABLES",
+    "https://tag-designs.github.io/software/user/data/endurance-tables.json",
+)
 KINDS = ("tool", "supply")
 REQUIRED = ("item", "kind", "steps")
 FIELDS = REQUIRED + ("spec", "comment", "supplier", "part_number", "url", "image")
@@ -93,7 +109,44 @@ def _thumb(row):
     return f"[![{row['item']}]({src}){{ .materials-thumb loading=lazy }}]({src}){{ {_hover(row)} }}"
 
 
+@functools.cache
+def _endurance_tables():
+    source = ENDURANCE_TABLES
+    try:
+        if source.startswith(("https://", "http://")):
+            with urllib.request.urlopen(source, timeout=30) as response:
+                data = json.load(response)
+        else:
+            with open(source, encoding="utf-8") as f:
+                data = json.load(f)
+    except (OSError, ValueError) as e:
+        raise RuntimeError(
+            f"cannot read the run-time tables from {source}: {e}. "
+            "Set ENDURANCE_TABLES to a local copy to build without it."
+        ) from e
+    if data.get("schema") != 1:
+        raise RuntimeError(f"{source}: unknown schema {data.get('schema')!r}")
+    return data["tables"]
+
+
 def define_env(env):
+    @env.macro
+    def endurance_table(target, drop=()):
+        """A tag's run-time table, as in the software guide's Tag Monitor page,
+        less any columns named in `drop`, with the note that follows it."""
+        tables = _endurance_tables()
+        if target not in tables:
+            raise ValueError(f"no run-time table for {target!r}; there are {sorted(tables)}")
+        lines = tables[target].split("\n")
+        rows = [line.strip().strip("|").split(" | ") for line in lines if line.startswith("|")]
+        headings = [h.strip() for h in rows[0]]
+        if missing := [d for d in drop if d not in headings]:
+            raise ValueError(f"{target} table has no column {missing}; columns are {headings}")
+        keep = [i for i, h in enumerate(headings) if h not in drop]
+        table = ["| " + " | ".join(row[i].strip() for i in keep) + " |" for row in rows]
+        note = [line for line in lines if line.strip() and not line.startswith("|")]
+        return "\n".join(table + [""] + note)
+
     @env.macro
     def materials(step):
         """Table of the tools and supplies one assembly step uses."""

@@ -1,4 +1,5 @@
 ---
+render_macros: true
 description: >-
   IMUTag: an ultralight archival inertial logger for songbirds, recording
   acceleration, rotation, magnetic field and pressure at up to 1600 Hz to
@@ -69,21 +70,9 @@ after a delay of up to two hours, until it is stopped or its memory or battery
 runs out. Below about 240 Hz the 12 mAh cell runs down first; above it the
 memory fills first, and a larger cell buys nothing.
 
-<!-- Copied from the IMUTag run-time table in the software user guide's Tag
-     Monitor page, which is generated from
-     embedded/tags/IMUTagNandBmp581/endurance.toml in the software repository.
-     Update this when that table changes. -->
+{{ endurance_table("IMUTagNandBmp581", drop=["Current while logging"]) }}
 
-| Sample rate | Battery, 12 mAh cell | Battery, 20 mAh cell | Memory |
-| --- | --- | --- | --- |
-| 100 Hz (default) | 27 h | 45 h | 55 h |
-| 200 Hz | 25 h | 41 h | 27 h |
-| 400 Hz | 21 h | 35 h | 14 h |
-| 800 Hz | 16 h | 26 h | 6.8 h |
-| 1600 Hz | 12 h | 20 h | 3.4 h |
-
-Measured on firmware fw-v0.9. Battery figures use the cell's nominal
-capacity, so they are an upper bound. A charged tag that is not recording
+A charged tag that is not recording
 still draws a few microamps: left idle on a 12 mAh cell it runs flat in about
 74 days, so charge it shortly before deployment.
 

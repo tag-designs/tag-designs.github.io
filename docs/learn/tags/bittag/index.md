@@ -1,4 +1,5 @@
 ---
+render_macros: true
 description: >-
   BitTag: an ultralight archival activity logger for songbirds, recording
   whether the bird was active each second, aggregated over up to five
@@ -85,19 +86,9 @@ log format decides how soon the **memory** fills; the cell and how active the
 bird is decide how soon the **battery** runs down. A deployment ends at
 whichever comes first.
 
-<!-- Copied from the BitTag run-time table in the software user guide's Tag
-     Monitor page, which is generated from embedded/tags/BitTag/endurance.toml
-     in the software repository. Update this when that table changes. -->
+{{ endurance_table("BitTag", drop=["Current while logging"]) }}
 
-| Log format | Bird active | Battery, 5.5 mAh cell | Battery, 11 mAh cell | Memory |
-| --- | --- | --- | --- | --- |
-| Count per five minutes | 10% | 400–410 days | 800–820 days | 340 days |
-| Count per five minutes | 20% | 360–370 days | 730–750 days | 340 days |
-| Count per minute | 20% | 360–370 days | 730–750 days | 98 days |
-| Count per five minutes, 1 quiet sample | 20% | 280–300 days | 560–590 days | 340 days |
-
-Measured on firmware fw-v0.6. Battery figures use the cell's nominal
-capacity, so they are an upper bound. Tag Monitor's **Run Time** estimate
+Tag Monitor's **Run Time** estimate
 gives the figures for any configuration.
 
 ## What the data looks like
