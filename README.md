@@ -48,8 +48,8 @@ manual run from the Actions tab builds only, unless the deploy box is ticked.
 ## Notes
 
 **`use_directory_urls` is `true`**, unlike the MkDocs sites in the `software`
-repository. Pages are served at `/design/architecture/hardware/` rather than
-as `.html` files. Raw HTML in the content writes relative paths like
+repository. Pages are served at `/learn/tags/bittag/` rather than as `.html`
+files. Raw HTML in the content writes relative paths like
 `../images/x.png` that depend on it.
 
 **Moving a page.** Add the old path to the `redirects` map in `mkdocs.yml`,

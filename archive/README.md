@@ -38,5 +38,14 @@ Bit Tag Visualizer. Its steps are now the Preparing Tags for Flight section,
 View. Its photographs of the charger, base and insulation moved there; the
 screenshots of the retired programs stayed here.
 
+**Replaced by one current page.** `design/architecture/hardware.md` and
+`software.md` were the original architecture descriptions. They described
+the STM32L43x boards only and the Qt host library, and called the tags
+NanoTags. Their lasting ideas (power domains, the tag life cycle, protocol
+buffers as the contract between firmware and host) are in
+`docs/design/architecture/index.md`, which reuses their three diagrams. The
+BitTag photographs and old Tag Monitor screenshots they and the old BitTag
+page used are kept here with them.
+
 Once the replacements have been checked, this directory can go. Its history is
 in git either way.

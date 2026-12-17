@@ -24,8 +24,8 @@ docs_dir: docs
 site_dir: site
 # true, unlike the other two sites in this project. The content writes
 # relative paths like ../images/x.png against directory URLs, where a page
-# lives at /design/architecture/hardware/. Serving hardware.html in
-# /design/architecture/ instead would make every one of those resolve a level
+# lives at /learn/tags/bittag/. Serving bittag.html in /learn/tags/
+# instead would make every one of those resolve a level
 # too high.
 use_directory_urls: true
 
@@ -116,8 +116,8 @@ plugins:
         building/index.md: design/repositories/index.md
         building/hardware/index.md: design/hardware/index.md
         architecture/index.md: design/architecture/index.md
-        architecture/hardware.md: design/architecture/hardware.md
-        architecture/software.md: design/architecture/software.md
+        architecture/hardware.md: design/architecture/index.md
+        architecture/software.md: design/architecture/index.md
         custom/index.md: design/custom-tag/index.md
         license/index.md: about/license/index.md
         Acknowledgement.md: about/acknowledgement.md
@@ -177,10 +177,7 @@ nav:
   - Design:
     - design/index.md
     - Repositories and Builds: design/repositories/index.md
-    - System Architecture:
-      - design/architecture/index.md
-      - Hardware Architecture: design/architecture/hardware.md
-      - Software Architecture: design/architecture/software.md
+    - System Architecture: design/architecture/index.md
     - Hardware:
       - design/hardware/index.md
       - Hardware Documentation: https://tag-designs.github.io/hardware/

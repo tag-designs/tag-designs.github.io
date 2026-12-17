@@ -7,64 +7,97 @@ description: >-
 
 # IMUTag
 
-IMUTag records how a bird moves. It writes acceleration, rotation rate,
-magnetic field, barometric pressure and temperature to on-board flash fast
-enough to resolve individual wingbeats, which makes it the family for questions
-about flight mechanics rather than activity budgets.
+IMUTag records **how a bird moves**. It stores acceleration, rotation rate,
+magnetic field, barometric pressure and temperature fast enough to resolve
+individual wingbeats, which makes it the family for questions about flight
+itself (takeoff, flapping, gliding, landing) rather than activity over a
+season.
 
-Like the others it is archival: no radio, no position fix, and the tag must be
-recovered to get the data. In exchange it draws almost nothing while it waits,
-so a tag can sit armed for months before its recording window opens.
+Like every tag here it is archival: no radio and no position fix, and the
+bird must be recaptured to get the data.
 
-## At a glance
+## Sensors, memory and clock
 
-| | |
+| Part | Range | Resolution | Noise and accuracy |
+| --- | --- | --- | --- |
+| Accelerometer, 3 axes | ±2 to ±16 g, selectable | 0.06 mg per step at ±2 g, up to 0.49 mg at ±16 g | About 1.2 mg rms at 400 Hz; offset ±12 mg typical |
+| Gyroscope, 3 axes | ±125 to ±4000 °/s, selectable | 4.4 to 140 m°/s per step, by range | Offset ±1 °/s typical |
+| Magnetometer, 3 axes | ±2000 µT | About 0.1 µT | 190–450 nT rms; offset ±2 µT after calibration, ±25 µT before |
+| Pressure | 300–1250 hPa | 0.016 Pa | 0.41 Pa rms at the current ×4 oversampling (0.08–0.78 Pa across the sensor's settings); ±6 Pa relative; ±30 Pa absolute before soldering, up to ±75 Pa after; drifts up to ±10 Pa a year |
+| Temperature | −40 to +85 °C | 0.01 °C | ±0.5 °C |
+| Clock | — | About 1 ms | ±1 ppm, about 4 ms of drift per hour |
+
+**Memory** is 2 Gbit (256 MiB) of flash: about 55 hours at 100 Hz, halving
+with every doubling of the sample rate.
+
+Two consequences for planning:
+
+- **Choose the range by what would clip, not by resolution.** The sensors'
+  own noise is about ten times the step size, so a wider range costs almost
+  nothing in precision, and a clipped wingbeat peak cannot be recovered.
+- **Pressure is the precise channel for altitude.** Its noise is about 3 cm
+  of altitude, and changes over seconds to minutes are good to about half a
+  metre; absolute altitude is good only to several metres, and the weather
+  moves it more than that. Its pressure sensor is about ten times quieter
+  than PresTag's; see [pressure sensors compared](../index.md#pressure-sensors-compared).
+
+## What it records
+
+| Record | Rate |
 | --- | --- |
-| Sample rates | 100, 200, 400, 800 or 1600 Hz, chosen before deployment |
-| Channels | 3-axis acceleration, 3-axis rotation, 3-axis magnetic field, pressure, temperature |
-| Storage | 2 Gbit (256 MiB) flash on the tag |
-| Typical deployment | 13.7 hours of continuous recording at 400 Hz on a 12 mAh cell |
-| Waiting, armed | 5.5–6.7 µA, so 74 to 91 days on a 12 mAh cell |
-| Clock | ±1 ppm, about 4 ms of drift per hour |
+| Acceleration and rotation | The sample rate: 100, 200, 400, 800 or 1600 Hz |
+| Magnetic field and pressure | One tenth of the sample rate |
+| Temperature | Once per stored page |
 
-Acceleration and rotation are recorded at the full configured rate. The
-magnetometer and pressure sensor are recorded ten times less often — a
-deliberate trade, since they cost current and change more slowly than a
-wingbeat does. Temperature is written once per stored page.
+The magnetometer and pressure sensor run ten times slower: they cost current,
+and they change more slowly than a wingbeat does.
 
-At high rates the flash fills before the battery runs down, and at low rates
-the battery goes first; the two cross near 300 Hz. Picking a sample rate is
-therefore picking which limit you want to hit.
+Each tag's magnetometer is [calibrated](../../../use/get-tags/calibration.md)
+once, before its first deployment; without calibration the heading cannot be
+recovered.
 
-## Hardware
+What the record does not yet give you directly matters when planning a study.
+Orientation can be computed from the record, but no tool computes it yet.
+Horizontal position cannot be reconstructed from these sensors; altitude can.
+The [IMUTag overview](https://tag-designs.github.io/software/user/imutag-overview.html#6-what-isnt-there-yet)
+explains both.
 
-| Part | Role |
-| --- | --- |
-| STM32U375 | Reads the sensors and writes the flash |
-| LSM6DSV | Accelerometer and gyroscope |
-| BMM350 | Magnetometer, heading reference |
-| BMP581 | Pressure and temperature |
-| GD5F2GM7RE | 2 Gbit flash holding the recording |
-| RV-3028-C8 | Keeps time and paces the sampling |
-| TPS62840 | Makes the single 1.8 V rail everything runs from |
+## How long it lasts
 
-## Current status
+**Hours, not months.** IMUTag records continuously from when it is started,
+after a delay of up to two hours, until it is stopped or its memory or battery
+runs out. Below about 240 Hz the 12 mAh cell runs down first; above it the
+memory fills first, and a larger cell buys nothing.
 
-The firmware runs on breakout hardware — processor, sensors and flash on a
-daughter card, powered through a breakout carrying the same regulator the final
-board uses. Every figure above was measured on that hardware, across a full
-sweep of sample rates with verified downloads. The integrated `imutag-smps`
-board has passed design checks but has not yet been fabricated, so no figure
-here comes from it.
+<!-- Copied from the IMUTag run-time table in the software user guide's Tag
+     Monitor page, which is generated from
+     embedded/tags/IMUTagNandBmp581/endurance.toml in the software repository.
+     Update this when that table changes. -->
+
+| Sample rate | Battery, 12 mAh cell | Battery, 20 mAh cell | Memory |
+| --- | --- | --- | --- |
+| 100 Hz (default) | 27 h | 45 h | 55 h |
+| 200 Hz | 25 h | 41 h | 27 h |
+| 400 Hz | 21 h | 35 h | 14 h |
+| 800 Hz | 16 h | 26 h | 6.8 h |
+| 1600 Hz | 12 h | 20 h | 3.4 h |
+
+Measured on firmware fw-v0.9. Battery figures use the cell's nominal
+capacity, so they are an upper bound. A charged tag that is not recording
+still draws a few microamps: left idle on a 12 mAh cell it runs flat in about
+74 days, so charge it shortly before deployment.
 
 ## Using one
 
-IMUTag needs one step the other families do not: the magnetometer is calibrated
-per tag, with a dedicated tool, before deployment. Otherwise it is configured
-and downloaded like any other tag, and its data arrives as a SQLite file.
+IMUTag goes through the same steps as every tag (see
+[Preparing Tags for Flight](../../../use/field/index.md)), with two
+differences: its LiPo cell charges on the tagbase-lipo base, and its
+magnetometer is calibrated once when the tag is built.
 
-[IMUTag overview](https://tag-designs.github.io/software/user/imutag-overview.html){ .md-button }
-
-That overview is the detailed version of this page: sample rates and what they
-cost, resolution and noise figures, how samples are timed, the calibration and
-download procedure, and an honest list of what the tag cannot yet do.
+| To find | See |
+| --- | --- |
+| Rates, resolution, noise, sample timing, and what the tag cannot yet do | [IMUTag overview](https://tag-designs.github.io/software/user/imutag-overview.html) |
+| The settings and the run time at each rate | [Tag Monitor: IMUTag](https://tag-designs.github.io/software/user/apps/tagmonitor.html#imutag) |
+| The tables and timing in a downloaded log | [Log format: IMUTag](https://tag-designs.github.io/software/user/reference/sqlite-logs.html#imutag) |
+| The board, its components and measured power | [Hardware: IMUTag](https://tag-designs.github.io/hardware/tags/imutag.html) |
+| Full power measurements | [IMUTag power and runtime](https://tag-designs.github.io/software/developer/reference/embedded/tags/families/IMUTag/design/power.html) |

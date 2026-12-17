@@ -16,7 +16,7 @@ design, firmware and data format to change.
 | --- | --- | --- | --- |
 | BitTagNG | BitTag | 4 MB of external flash, so a deployment is limited by the battery rather than by memory | [BitTagNG](https://tag-designs.github.io/hardware/tags/bittagng.html) |
 | CompassTag | BitTag | A magnetometer, so the tag records heading and orientation as well as movement | [CompassTag](https://tag-designs.github.io/hardware/tags/compasstag.html) |
-| UIUC Tag | BitTag and PresTag | Activity and pressure on one board, logged once a minute for about a year | [UIUC Tag](https://tag-designs.github.io/hardware/tags/uiuctag.html) |
+| UIUC Tag | BitTag and PresTag | Activity and pressure on one board, logged once a minute for about a year, with a pressure sensor about ten times quieter than PresTag's ([compared](../tags/index.md#pressure-sensors-compared)) | [UIUC Tag](https://tag-designs.github.io/hardware/tags/uiuctag.html) |
 
 Tag Monitor already configures all three, and Tag View plots their logs; see
 the [software user guide](https://tag-designs.github.io/software/user/).

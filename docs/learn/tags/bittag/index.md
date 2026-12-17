@@ -1,235 +1,147 @@
 ---
 description: >-
   BitTag: an ultralight archival activity logger for songbirds, recording
-  one movement bit per second to on-board flash for up to a year on an
-  STM32L432.
+  whether the bird was active each second, aggregated over up to five
+  minutes, for most of a year.
 ---
 
 # BitTag
 
-<div class="pure-g" markdown>
+BitTag records **when a bird is active**. Each second it decides whether the
+bird moved, and it stores those decisions, either one bit per second or
+counted over a minute to five minutes, in its own memory. It is the family
+for questions about activity over a season: daily rhythms, the onset of
+migration, nocturnal flights, and changes around breeding. It has been used
+with captive and free-living birds to study circadian rhythms, activity
+around migration and egg laying, and when migrating birds fly.
 
-<div class="pure-u-3-4" markdown>
+It is the simplest and longest-lived tag in the project, weighing about
+0.64 g without its harness, and runs from a rechargeable coin cell of
+5.5 mAh (230 mg) or 11 mAh (450 mg).
 
-The BitTag is a novel data logger capable of collecting *continuous* activity data for 360 days --
-depending upon battery size.  The operational concept is simple -- BitTag contains an accelerometer that
-detects movement and, based upon the movement dynamics, determines if the subject animal is active.  Each second BitTag generates a single bit of information -- 1 if the animal is active, 0 if it is it is not.
-These bits are aggregated (counted) over a measurement period 1 second to 5 minutes; at the end of each 
-aggregation period the counts are stored in non-volatile memory.  The choice of aggregation period depends upon the length of the experiment and is constrained by the amount of available storage -- 248 hours for raw data to 8660 hours for 5 minute aggregation. A later BitTag design adds external memory, which holds 8738 hours of data aggregated over 15 seconds.
-
-BitTag has been used in a variety of experiments with both captive and free animals including monitoring circadian rhythms, determining changes in activity around migration and egg laying, and when migrating animals fly.
-
-</div>
-<div class="pure-u-1-4 pa3" markdown>
-
-![](../../../images/tagv6.png)
-
-</div>
-
-</div>
+## How it detects activity
 
 <div class="pure-g" markdown>
 
 <div class="pure-u-2-3" markdown>
 
-The key component in the BitTag is a extremely low energy accelerometer -- the adxl362.   This accelerometer 
-has special activity detection hardware that samples current acceleration along 3-axes at 6hz.  When an animal is completely 
-still there is 1g acceleration towards the earth due to gravity.  In activity detection mode, the adxl362 tracks acceleration -- when *the change* in acceleration is greater than a configured threshold, the device signals the BitTag processor that the animal is active.  When the acceleration remains within a configured range for a configured time, the BitTag signals that the animal is inactive.
+BitTag's accelerometer, an ADXL362, detects activity in hardware, sampling
+acceleration about six times a second without waking the processor. A bird
+sitting still feels a steady 1 g of gravity; what the detector watches for is
+**change**.
 
-The detection algorithm is illustrated to the right.  Consider a tag with two states -- inactive and active.  An inactive tag (a) remains inactive until it experiences acceleration greater than the "active threshold" (b).  An active tag remains active until it remains within a configured acceleration range for a configured time (d).  Notice that whenever an active tag exceeds the configured threshold, the center of the range moves (c-d).  This tracking hardware is
-remarkably low energy (300nA), but very effective at tracking bird activity because flying naturally results in high acceleration changes.
+The figure shows the two states. An inactive tag (a) stays inactive until the
+change in acceleration exceeds the *active threshold* (b). An active tag stays
+active until acceleration has stayed within the *inactive threshold* for a
+set number of samples (d); each time the threshold is exceeded, the centre of
+that range moves (c–d). Flight produces large, sustained changes, so it is
+detected reliably at very little cost in energy.
+
+The processor wakes only when the state changes, and from those changes
+reconstructs which seconds were active.
 
 </div>
 <div class="pure-u-1-3 pa3" markdown>
 
-![](../../../images/activity-monitor.png)
+![Activity detection: inactive and active states and the thresholds between them](../../../images/activity-monitor.png)
 
 </div>
 
 </div>
 
+## Sensor, memory and clock
+
+| Part | What it gives you |
+| --- | --- |
+| Accelerometer | Watches for movement about six times a second, in hardware, without waking the processor. The active and inactive thresholds are each set between 0.03 and 2 g, and an active period ends after 1 to 255 quiet samples in a row (8 by default, about 1.3 s). |
+| Memory | The processor's own flash: about 10 days of one bit a second, 98 days of counts per minute, or 340 days of counts per five minutes. |
+| Clock | A real-time clock accurate to ±1 ppm, about 3 seconds a month. |
+| Also recorded | Battery voltage and processor temperature, alongside the activity. |
+
+## What it records
+
+| Log format | Each record holds |
+| --- | --- |
+| Activity bit per second | Whether the tag was active in that second |
+| Activity count per minute | The number of active seconds in the minute, 0 to 60 |
+| Activity count per four minutes | The number of active seconds, 0 to 240 |
+| Activity count per five minutes (default) | The number of active seconds, 0 to 300 |
+
+How faithfully the record follows the bird, as measured on a test stand:
+
+- **Activity is counted in whole seconds.** A movement that starts and ends
+  within one second counts zero, in every format.
+- **The detector sees change, not motion.** Settling into a new posture is one
+  short episode; the bird must keep moving to stay active.
+- **The quiet-sample setting matters.** A workload active 20% of the time
+  logged as 18.6% at the default of 8 samples, but as 4.8% at 1 sample,
+  because each bout broke into fragments.
+
+## How long it lasts
+
+Battery life hardly depends on the log format: the current is set by the
+accelerometer watching for movement, not by how often a record is stored. The
+log format decides how soon the **memory** fills; the cell and how active the
+bird is decide how soon the **battery** runs down. A deployment ends at
+whichever comes first.
+
+<!-- Copied from the BitTag run-time table in the software user guide's Tag
+     Monitor page, which is generated from embedded/tags/BitTag/endurance.toml
+     in the software repository. Update this when that table changes. -->
+
+| Log format | Bird active | Battery, 5.5 mAh cell | Battery, 11 mAh cell | Memory |
+| --- | --- | --- | --- | --- |
+| Count per five minutes | 10% | 400–410 days | 800–820 days | 340 days |
+| Count per five minutes | 20% | 360–370 days | 730–750 days | 340 days |
+| Count per minute | 20% | 360–370 days | 730–750 days | 98 days |
+| Count per five minutes, 1 quiet sample | 20% | 280–300 days | 560–590 days | 340 days |
+
+Measured on firmware fw-v0.6. Battery figures use the cell's nominal
+capacity, so they are an upper bound. Tag Monitor's **Run Time** estimate
+gives the figures for any configuration.
+
+## What the data looks like
 
 <div class="grid" markdown>
 
 <div markdown>
 
-As an example of the type of data that BitTag collects consider the figure on the right which was created with the BitTag visualization tool btviz.   The data illustrate several days during the migration of a
-Robin and clearly illustrates a long flight on November 12 with several shorter flights.  Migration during 
-this period was confirmed with an attached GPS data logger.  (Figure courtesy of Alex Jahn)
-
-The figure is a screen shot of our visualization tool which enables data exploration by zooming, scrolling, and low-pass filtering. Additional overlay graphs are available to display the tag battery voltage and
-temperature.  The former is useful for evaluating the battery discharge rate in long experiments.
+A BitTag record from several days of a robin's migration. The long flight on
+November 12, and several shorter ones, stand out clearly; a GPS logger on the
+same bird confirmed the migration. (Figure courtesy of Alex Jahn.)
 
 </div>
 
+<figure markdown>
+  ![Activity of a robin over several days of migration](images/robin-migration.png)
+  <figcaption>Robin migration</figcaption>
+</figure>
+
 <div markdown>
 
-<figure style="width: 500px;">
-  <img class="center" src="images/robin-migration.png" alt="Robin Migration">
-  <figcaption>Robin Migration</figcaption>
+Activity is often read as an **actogram**: rows of 48-hour windows, each row
+starting a day after the last, so every day appears twice, once on the right
+of one row and again on the left of the next. Daily rhythms, and how they
+shift, line up down the page. This one was made with the project's earlier
+visualizer.
+
+</div>
+
+<figure markdown>
+  ![A BitTag actogram](images/actogram.png)
+  <figcaption>BitTag actogram</figcaption>
 </figure>
 
 </div>
 
-</div>
+## Using one
 
+BitTag goes through the same steps as every tag: see
+[Preparing Tags for Flight](../../../use/field/index.md).
 
-<div class="grid" markdown>
-
-<div markdown>
-
-A common way for behavioral scientists to explore activity data is through an "actogram".  The actogram is
-organized to display multiple 48-hour periods (two days in a row), with rows beginning on successive days. 
-Thus every 24-hour period is displayed twice -- first in the left column and then in the right column.  Our
-visualization tool provides ways to customize the view including the number of rows, data scalling, and offset from
-UTC time.   Another feature, not displayed here, is the ability to overlay the sun angle based upon a specific location or
-a simulation model for indoor studies.
-
-</div>
-
-<div markdown>
-
-<figure style="width: 500px;">
-  <img class="center" src="../../../design/architecture/images/actogram.png" alt="BitTag Actogram">
-  <figcaption>BitTag Actogram</figcaption>
-</figure>
-
-</div>
-
-</div>
-
-
-
-## Tag Infrastructure
-
-
-<div class="pure-g" markdown>
-
-<div class="pure-u-3-4" markdown>
-
-The physical design of tags is just a small part of the system design problem.  To
-be useful, the tags require a support "ecosystem" that enables tag configuration, 
-battery charging, and data recovery.  This ecosystem includes both software (tag firmware,
-configuration software, data processing), and support hardware.  For example, we have 
-developed a "standard" hardware base to which tags are attached for configuration and
-charging.  Variations in battery chemistry necessitate (small) 
-hardware differences in the bases -- we use two distinct types of batteries NiMn and LiPo.
-Furtunately, these hardware differences are opaque to the system software. 
-
-Of course different tags will have
-variations in geometry, thus our base architecture includes a 3D printed adapter that
-is tag specific. The adjacent image illustrates one such adapter along
-with the hand tools used to finish the commercially printed component.  The tags carry
-a small array of "test points" (covered with insulation during flight) through which
-all base/tag communication occurs.  The mechanical issues of reliably connecting to 
-the tags are considerable and are discussed in [link].
-
-It is worth noting that we face a scale problem -- supporting experiments with dozens of tags
-is considerably different than configuring and testing single tags.  For example, consider that
-our partners need to prepare groups of 20-100 tags for flight simultaneously.  Simply charging the
-tag batteries takes many hours (e.g. overnight), thus we have also developed chargers that can
-be "ganged" together and connected by a single USB connection. 
-
-The adjacent image
-illustrates three such chargers (only one USB connector is used per 'gang').  These chargers can
-be built relatively inexpensively (under \$50/each in small quantities).
-
-</div>
-<div class="pure-u-1-4 pa3" markdown>
-
-<figure style="width: 300px;">
-  <img class="center" src="../../../design/architecture/images/IMG_7529.jpg" alt="Programmer for BitTags">
-  <figcaption>Programmer for BitTags</figcaption>
-</figure>
-
-<figure style="width: 300px;">
-  <img class="center" src="../../../design/architecture/images/plasticbasehardware.jpg" alt="Tagbase Adapter and Tools">
-  <figcaption>Tagbase Adapter and Tools</figcaption>
-</figure>
-
-<figure style="width: 300px;">
-  <img class="center" src="../../../design/architecture/images/IMG_7523.jpg" alt="Tag Charger Array">
-  <figcaption>Tag Charger Array</figcaption>
-</figure>
-
-</div>
-
-</div>
-
-
-
-## Tag Configuration
-
-The tags that we build are highly configurable.  For example, the BitTags can be configured with various "thresholds" for 
-determining when the animal is active, different data aggregation choices (from 1 bit/second to active second counts per 5-minutes),
-and complex schedules including hibernation periods.  
-
-<div class="grid" markdown>
-
-<div markdown>
-
-The primary tool that we have developed for configuring tags is the "Avian Tag Monitor".  This tool organizes
-Tag information as a set of tabs.  The first tab, illustrated on the right, provides information about the specific tag 
-including its current state, battery voltage, and clock error as well as details about the hardware and software on the tag.  
-This tab also provides various control actions and provides for data download.
-
-</div>
-
-<div markdown>
-
-<figure style="width: 500px;">
-  <img class="center" src="../../../design/architecture/images/tagmonitor.png" alt="NanoLogger Monitor">
-  <figcaption>NanoLogger Monitor</figcaption>
-</figure>
-
-</div>
-
-</div>
-
-
-<div class="grid" markdown>
-
-<div markdown>
-
-As mentioned, the tags provide the ability to create complex schedules including start and end times for data collection as well as "hibernation periods" when data collection should be suspended.
-
-</div>
-
-<div markdown>
-
-<figure style="width: 500px;">
-  <img class="center" src="../../../design/architecture/images/schedule.png" alt="NanoLogger Monitor">
-  <figcaption>NanoLogger Monitor</figcaption>
-</figure>
-
-</div>
-
-</div>
-
-<div class="grid" markdown>
-
-<div markdown>
-
-Modern sensors provide many possible configuration options.  For the BitTag, the accelerometer can be configured with various scales,
-sample rates, and thresholds for activity detection.   
-The Tag Monitor provides access to these configuration options.
-
-</div>
-
-<div markdown>
-
-<figure style="width: 500px;">
-  <img class="center" src="../../../design/architecture/images/sensors.png" alt="NanoLogger Monitor">
-  <figcaption>NanoLogger Monitor</figcaption>
-</figure>
-
-</div>
-
-</div>
-
-
-The Tag Monitor software is highly configurable and is designed so that it can be extended to support additional types of sensors and 
-data storage strategies.  The specific options shown are automatically customized to the tag being configured.   In addition, we provide support for batch testing and configuration of tags through separate command-line tools.
-
-
-
+| To find | See |
+| --- | --- |
+| The settings and what each changes | [Tag Monitor: BitTag](https://tag-designs.github.io/software/user/apps/tagmonitor.html#bittag) |
+| The tables and units in a downloaded log | [Log format: BitTag](https://tag-designs.github.io/software/user/reference/sqlite-logs.html#bittag-bittag-le-and-bittagng) |
+| The board, its components and measured power | [Hardware: BitTag](https://tag-designs.github.io/hardware/tags/bittag.html) |
+| Full power measurements | [BitTag power results](https://tag-designs.github.io/software/developer/reference/embedded/tags/BitTag/design/power-results.html) |

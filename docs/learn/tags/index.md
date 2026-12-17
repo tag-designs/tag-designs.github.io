@@ -11,24 +11,53 @@ A tag is a small archival data logger: it records to on-board memory and has no
 radio, so the data comes back only when the bird does. What separates one
 family from another is what it senses and how fast.
 
-Three families have moved past prototype and are documented here. Others exist
-in the repositories at various stages and are not covered yet.
+Three families have moved past prototype and are documented here. Others have
+been built and measured but are not yet ready to deploy; they are listed under
+[Experimental Tags](../experimental/index.md).
 
 | | [BitTag](bittag/index.md) | [PresTag](prestag/index.md) | [IMUTag](imutag/index.md) |
 | --- | --- | --- | --- |
 | Senses | Movement | Barometric pressure | Movement, rotation, magnetic field, pressure |
 | Records | One activity bit per second, aggregated | Pressure and temperature at a set period | Acceleration, rotation, magnetic field, pressure, temperature |
 | Answers | When was the animal active? | How high was it, and when did it climb or descend? | How did it move, wingbeat by wingbeat? |
-| Sample rate | 1 Hz, aggregated to 1 s – 5 min | Configurable period | 100 – 1600 Hz |
-| Deployment | Up to about a year | Set by the sample period | Hours of continuous recording; months armed and waiting |
-| Processor | STM32L432KC | STM32L432KC | STM32U375 |
+| Sample rate | 1 Hz, aggregated to 1 s – 5 min | One sample every 1 – 300 s | 100 – 1600 Hz |
+| Deployment | Most of a year | Over a year at one sample a minute; less at shorter periods | Hours of continuous recording |
+| Cell | Coin cell | Coin cell | LiPo |
 
 The trade running through that table is between resolution and endurance. A
 BitTag spends one bit per second and lasts a season; an IMUTag resolves
 individual wingbeats and fills its flash in a day. Choosing a family is mostly
 choosing where on that line a question sits.
 
-All three are configured, armed and downloaded with the same tools, and all
-three produce data in the same formats. Those are documented once, in the
-[software documentation](https://tag-designs.github.io/software/user/), rather
-than per family.
+## Pressure sensors compared
+
+Three tags measure pressure, with different sensors. The difference matters
+for altitude: **precision** (how much one reading scatters) sets the smallest
+climb or descent you can see, and **accuracy** sets how well absolute
+altitude is known. Near sea level, 1 Pa is about 8 cm of altitude.
+
+| | [PresTag](prestag/index.md) | [UIUC Tag](../experimental/index.md) | [IMUTag](imutag/index.md) |
+| --- | --- | --- | --- |
+| Sensor | ST LPS27HHTW | Bosch BMP585 | Bosch BMP581 |
+| Scatter per reading | 1.85–4.4 Pa, by option (15–35 cm) | 0.41 Pa (3 cm)* | 0.41 Pa (3 cm)* |
+| Relative accuracy | ±2.5 Pa | ±6 Pa | ±6 Pa |
+| Absolute accuracy, after soldering | ±50–100 Pa (4–8 m), plus up to ±50 Pa from soldering | ±60–85 Pa (5–7 m) | up to ±75 Pa (6 m) |
+| Drift per year | up to 100 Pa | up to ±15 Pa | up to ±10 Pa |
+| Temperature accuracy | ±1.5 °C | ±0.55 °C | ±0.5 °C |
+
+PresTag's scatter was measured on a tag and depends on its two pressure
+options (see [PresTag](prestag/index.md#pressure-precision-and-accuracy)); the
+other figures are typical values from the sensors' datasheets. \*The Bosch
+scatter is for the ×4 oversampling the firmware uses now; the sensor ranges from
+0.08 Pa (most oversampling) to 0.78 Pa (none), and the firmware may come to
+trade oversampling for sample rate. The Bosch sensors are about ten times quieter,
+so they resolve much smaller changes of altitude; all three know absolute
+altitude only to several metres, and the weather moves it more than that.
+
+## Using them
+
+All three are charged, configured, deployed and downloaded the same way, with
+the same tools, and their data arrives in the same format; see
+[Preparing Tags for Flight](../../use/field/index.md). The processors, sensors
+and boards are described on the
+[hardware site](https://tag-designs.github.io/hardware/tags/index.html).
