@@ -1,0 +1,224 @@
+# Every tool and supply used to build tags, one entry per item. The macros in
+# main.py at the repository root turn this into the tables on
+# tag_building.md, so a supplier or part number is set here once however many
+# steps use the item.
+#
+# Fields (only item, kind and steps are required; leave out any that are empty):
+#
+#   item         what it is, as the reader should look for it
+#   kind         tool or supply
+#   steps        the assembly steps that use it, e.g. [1, 3]
+#   spec         what to look for when buying one (full table only)
+#   comment      how it is used (per-step tables only)
+#   supplier     left out, it shows as TBD
+#   part_number  supplier's part number; left out, it shows as TBD
+#   url          supplier page, or a link to a page that explains how to make it
+#   image        file name in Tools/images, shown as a thumbnail
+#
+# Quoting: plain text needs none, including commas and inch marks, e.g.
+#   spec: e.g. Fiskars 4" Straight Detail Fabric Scissors
+# Put text in single quotes only if it starts with a quote, bracket or other
+# symbol, contains ": " or " #", or is a bare yes/no/true/false.
+
+- item: Diagonal cutters (small)
+  kind: tool
+  steps: [2]
+  image: dykes.png
+
+- item: Drying rack
+  kind: tool
+  steps: [2]
+
+- item: Fine flat needle file
+  kind: tool
+  steps: [1]
+  comment: or fine emory board
+  image: needle_file.jpg
+
+- item: Food dehydrator with silicone mats
+  kind: tool
+  steps: [2, 4]
+  image: dehydrator.jpg
+
+- item: Microscope (boom, zoom)
+  kind: tool
+  steps: [4]
+  image: boommicroscope.png
+
+- item: Needle-nose pliers (small)
+  kind: tool
+  steps: [2]
+  image: needlenose.png
+
+- item: Optivisor (glass lenses)
+  kind: tool
+  steps: [1, 2, 4]
+  comment: optional in step 1
+  supplier: Donegan
+  image: optivisor.png
+
+- item: P-touch label maker (TZe)
+  kind: tool
+  steps: [1]
+  supplier: Brother
+  image: ptouch.png
+
+- item: Pin Vise and 1mm drill bit
+  kind: tool
+  steps: [2]
+  image: pinvise.png
+
+- item: Place to hang batteries
+  kind: tool
+  steps: [3]
+
+- item: Programming and test software
+  kind: tool
+  steps: [1, 5]
+  supplier: Tag Designs
+
+- item: Programming base with correct adapter
+  kind: tool
+  steps: [1, 5]
+  supplier: Tag Designs
+  part_number: —
+  url: Tools/index.md#assembly-of-bases-and-chargers
+
+- item: Scissors (small, sharp)
+  kind: tool
+  steps: [1, 2, 3, 4]
+  spec: e.g. Fiskars 4" Straight Detail Fabric Scissors
+  image: scissors.png
+
+- item: Soldering station with fine tip
+  kind: tool
+  steps: [4]
+  supplier: Hakko
+  part_number: FX-951 with T15-IL tip
+  image: solderingstation.png
+
+- item: Spreadsheet
+  kind: tool
+  steps: [5]
+  supplier: —
+  part_number: —
+
+- item: Tweezers, ceramic tip
+  kind: tool
+  steps: [1, 3]
+  supplier: Amazon
+  image: ceramic.png
+
+- item: Tweezers, fine point (ESD-14 style, set)
+  kind: tool
+  steps: [1, 2]
+  spec: fine point, but buy a set
+  part_number: ESD-14
+  image: esd14.jpg
+
+- item: X-Acto knife (#1)
+  kind: tool
+  steps: [2, 3]
+  supplier: X-Acto
+  image: xacto.png
+
+- item: Acetone, 99.9% (nail polish remover)
+  kind: supply
+  steps: [3]
+
+- item: Binary image
+  kind: supply
+  steps: [1]
+  supplier: Tag Designs
+
+- item: Coating, 25 ml
+  kind: supply
+  steps: [4]
+  supplier: MG Chemicals
+  part_number: 832FXT
+
+- item: Disposable medicine cups
+  kind: supply
+  steps: [3, 4]
+  spec: 1 oz
+  image: medicine_cup.png
+
+- item: Disposable touch-up paint brushes
+  kind: supply
+  steps: [4]
+
+- item: Flat wooden coffee stirrers
+  kind: supply
+  steps: [1, 4]
+  image: stirrers.png
+
+- item: Floral stem wire, 22 or 24 gauge
+  kind: supply
+  steps: [2]
+  spec: precut pieces
+  comment: disposable hangers for the tags while the coating dries
+  image: floralwire.png
+
+- item: Flux cleaner
+  kind: supply
+  steps: [4]
+  image: fluxremover.png
+
+- item: Flux pen
+  kind: supply
+  steps: [4]
+  image: flux.png
+
+- item: Green masking tape, 3 mm (1/8")
+  kind: supply
+  steps: [2, 3, 4]
+  spec: Scotch Performance Masking Tape 233+, 3 mm x 55 m
+  supplier: 3M
+  part_number: 26343
+  image: maskingtape.png
+
+- item: Isopropyl alcohol, 99.9%
+  kind: supply
+  steps: [2]
+
+- item: Liquid tape
+  kind: supply
+  steps: [3]
+
+- item: Mixing tips, 25 ml
+  kind: supply
+  steps: [4]
+  spec: spares
+  supplier: MG Chemicals
+
+- item: Nitrile gloves
+  kind: supply
+  steps: [2, 4]
+
+- item: Rubber end caps
+  kind: supply
+  steps: [2]
+  comment: for protecting the pressure sensor
+  image: end_caps.jpg
+
+- item: Solder, 0.3 mm
+  kind: supply
+  steps: [4]
+  image: solder.png
+
+- item: Solder wick
+  kind: supply
+  steps: [4]
+
+- item: TZe tape, black with white letters
+  kind: supply
+  steps: [1]
+  spec: prefer narrow, but it will be cut down anyway
+  supplier: Brother
+
+- item: Urethane coating
+  kind: supply
+  steps: [2]
+  supplier: MG Chemicals
+  part_number: 4223F
+  image: 4223f.jpg

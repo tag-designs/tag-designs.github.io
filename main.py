@@ -1,43 +1,58 @@
 """mkdocs-macros module: renders the tag-building tools and supplies tables.
 
-docs/userguides/fabrication/materials.csv is the single source for every tool
-and supply. Each item is one row, so a supplier or part number is fixed in one
-place however many assembly steps use it. Columns:
-
-    item         what it is, as the reader should look for it
-    kind         tool | supply
-    steps        space-separated assembly step numbers that use it
-    spec         what to look for when buying one; full table only
-    comment      how the item is used; per-step tables only
-    supplier     blank means not yet chosen and renders as TBD
-    part_number  supplier's part number; blank renders as TBD
-    url          supplier page, or a site-relative link to a page that
-                 explains how to make the item
-    image        file name in IMAGES; shown as a thumbnail that links to
-                 the full-size image
+docs/userguides/fabrication/materials.yaml is the single source for every tool
+and supply. Each item is one entry, so a supplier or part number is fixed in
+one place however many assembly steps use it. The file's header documents the
+fields, and the page links to the file itself for readers who want the list.
 
 Macros only run on pages that set `render_macros: true` in front matter.
 """
 
-import csv
 from pathlib import Path
 
-MATERIALS = Path(__file__).parent / "docs/userguides/fabrication/materials.csv"
-# Relative to the CSV, which sits beside the page that renders it, so the same
-# path works as a link from that page.
+import yaml
+
+MATERIALS = Path(__file__).parent / "docs/userguides/fabrication/materials.yaml"
+# Relative to the YAML, which sits beside the page that renders it, so the
+# same path works as a link from that page.
 IMAGES = "Tools/images"
 KINDS = ("tool", "supply")
+REQUIRED = ("item", "kind", "steps")
+FIELDS = REQUIRED + ("spec", "comment", "supplier", "part_number", "url", "image")
 
 
 def _load():
-    with MATERIALS.open(newline="", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
-    for row in rows:
+    with MATERIALS.open(encoding="utf-8") as f:
+        entries = yaml.safe_load(f) or []
+    rows = []
+    for n, entry in enumerate(entries, 1):
+        where = f"{MATERIALS.name}, entry {n}"
+        if not isinstance(entry, dict):
+            raise ValueError(f"{where}: expected '- item: ...' fields, got {entry!r}")
+        where = f"{MATERIALS.name}: {entry.get('item', f'entry {n}')!r}"
+        if unknown := set(entry) - set(FIELDS):
+            raise ValueError(f"{where} has unknown field(s) {sorted(unknown)}; fields are {list(FIELDS)}")
+        if missing := [f for f in REQUIRED if entry.get(f) in (None, "", [])]:
+            raise ValueError(f"{where} is missing {missing}")
+        row = {}
+        for field in FIELDS:
+            value = entry.get(field)
+            if field == "steps":
+                if not isinstance(value, list):
+                    value = [value]
+                row[field] = [str(s) for s in value]
+            elif value is None:
+                row[field] = ""
+            elif isinstance(value, bool):
+                # yes/no/true/false read as a boolean; it was meant as text.
+                raise ValueError(f"{where}: put the {field} value in quotes")
+            else:
+                row[field] = str(value)
         if row["kind"] not in KINDS:
-            raise ValueError(f"{MATERIALS.name}: {row['item']!r} has unknown kind {row['kind']!r}")
-        row["steps"] = row["steps"].split()
+            raise ValueError(f"{where} has unknown kind {row['kind']!r}; use one of {KINDS}")
         if row["image"] and not (MATERIALS.parent / IMAGES / row["image"]).is_file():
-            raise ValueError(f"{MATERIALS.name}: {row['item']!r} image {row['image']!r} not in {IMAGES}")
+            raise ValueError(f"{where} image {row['image']!r} not in {IMAGES}")
+        rows.append(row)
     return rows
 
 
@@ -51,11 +66,31 @@ def _table(headings, rows):
     return "\n".join(lines)
 
 
+def _hover(row):
+    """attr_list title for a thumbnail's link: the item and its sourcing.
+
+    The theme's content.tooltips feature shows it as a tooltip on hover.
+    """
+    parts = [row["item"]]
+    for label, field in (("Spec", "spec"), ("Supplier", "supplier"), ("Part", "part_number")):
+        if row[field]:
+            parts.append(f"{label}: {row[field]}")
+    text = " · ".join(parts)
+    # attr_list ends a quoted value at the next quote of the same kind and has
+    # no escape, so quote with whichever kind the text lacks. With both, an
+    # inch mark becomes a double prime.
+    if '"' not in text:
+        return f'title="{text}"'
+    if "'" not in text:
+        return f"title='{text}'"
+    return 'title="{}"'.format(text.replace('"', "″"))
+
+
 def _thumb(row):
     if not row["image"]:
         return ""
     src = f"{IMAGES}/{row['image']}"
-    return f"[![{row['item']}]({src}){{ .materials-thumb loading=lazy }}]({src})"
+    return f"[![{row['item']}]({src}){{ .materials-thumb loading=lazy }}]({src}){{ {_hover(row)} }}"
 
 
 def define_env(env):

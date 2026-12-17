@@ -4,8 +4,8 @@ render_macros: true
 
 # Building Tags from PCBs
 
-<!-- The tools and supplies tables below are generated from materials.csv by
-     the macros in main.py at the repository root. Edit the CSV, not this page. -->
+<!-- The tools and supplies tables below are generated from materials.yaml by
+     the macros in main.py at the repository root. Edit the YAML, not this page. -->
 
 This document provides guidance on "building" tags from the boards received from the fabrication house. For prototypes we have primarily used jlcpcb and pcbway while for volume production we have primarily used circuit hub. The boards, as received, need some cleanup around the edges (typically small fiberglass nubs around the perimeter), programming, coating, battery attachement, etc.  While there are quite a few steps, none require sophisticated tools or processes.  All of the tools and supplies used are shown throughout this tutorial with suggested sources.
 
@@ -122,4 +122,4 @@ Cure at 65C for 17 hours.  Note in the preceding photo we did not adequately rem
 
 {{ materials_table() }}
 
-The full list is also available as a spreadsheet: [materials.csv](materials.csv).
+The full list is also available as a YAML file: [materials.yaml](materials.yaml).
