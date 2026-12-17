@@ -1,65 +1,99 @@
 ---
 description: >-
-  The life of a tag in a study: from getting tags to analysing their data,
-  and the states a tag passes through on the way.
+  How a tag is used in a study: charge it, configure it, prepare it for
+  flight, recover it, download its data and view it.
 ---
 
 # How Tags Are Used
 
-These are archival tags: they keep everything they record in their own
-memory, and send nothing while on the bird. To get the data, the bird has to
-be caught again and the tag taken off. Everything about a study, from how many
-tags to how they are set up, follows from that.
+A tag records to its own memory and sends nothing while it is on the bird, so
+its data comes back only when the bird is caught again. Using one comes down
+to six steps: **charge** the tag, **configure** what it will record,
+**prepare it for flight** and fit it to the bird, **recover** it, **download**
+its data and **view** it. The steps are the same for every tag type, and so
+are the tools: a charger, a base that connects a tag to a computer, Tag Monitor
+and Tag View.
 
-## A deployment, end to end
+To make the steps concrete, this page follows one example through them:
+a PresTag fitted to a dark-eyed junco to record its altitude through a
+winter.
 
-| Step | Where | What happens |
-| --- | --- | --- |
-| Choose a tag | Desk | Pick the [tag family](../tags/index.md) whose sensors answer your question, and check that its battery and memory will last until you expect to recapture. |
-| Get tags | Lab, once per tag | [Build or obtain tags](../../use/get-tags/index.md); calibrate those with a magnetometer. |
-| Prepare | Lab, days before | [Charge, configure, insulate and harness](../../use/field/index.md) each tag. Configuring sets the clock and the schedule and starts the tag. |
-| Attach | Field | Fit the harness to the bird. The tag rides on the bird's back, under its feathers, with the harness looping around its legs. |
-| Record | On the bird | The tag logs on its schedule, waking only for its sensors, for weeks to months; IMUTag, which samples hundreds of times a second, for hours to days. |
-| Recapture | Field | Catch the bird again and remove the harness and tag. |
-| Download | Lab | [Download](../../use/field/recover-and-download.md) the log to a single SQLite file, check it, then erase the tag for its next use. |
-| Analyse | Desk | [Look at the data](../../use/field/visualize.md) in Tag View, then read the same file from R, Python or any tool that reads SQLite. |
+## Charge
+
+Every tag runs from a small rechargeable cell, which has to be full before the
+tag is configured. Coin-cell tags charge on the Multicharger; IMUTag charges
+on its base.
+
+*In the example*, the PresTags go on the Multicharger two days before they are
+needed. Each light turns green within hours, but a coin cell is not full until
+it has been held at that voltage for another 48 hours.
+
+[How to charge a tag](../../use/field/charge.md)
+
+## Configure
+
+Configuring sets the tag's clock, writes the study's schedule and sensor
+settings to it, and starts it. It is done in Tag Monitor, with the tag seated
+in a base connected to a computer. Tag Monitor estimates how long the battery
+and the memory will last for the settings chosen, and warns if either would
+run out before the schedule ends.
+
+*In the example*, the PresTags log from 1 November to 31 March, with one
+pressure sample a minute. Times are set in UTC. The run-time estimate shows
+both the battery and the memory lasting well past March, so each tag is
+started, and Tag Monitor shows it waiting for 1 November.
+
+[How to configure a tag](../../use/field/configure.md)
+
+## Prepare for flight
+
+A configured tag is insulated straight away: a strip of Kapton tape covers
+the contacts, so nothing can short them. It is then fitted with a leg-loop
+harness of elastic thread and put on the bird. The tag rides on the bird's
+back, under its feathers.
 
 ![A dark-eyed junco held in the hand, seen from above, with a tag on its back](images/junco-with-tag.jpg){ width="480" }
 
-*A dark-eyed junco wearing a tag. The tag sits on the bird's back, mostly
-hidden by its feathers; the label on top identifies the tag.* Photo: Adam Fudickar.
+*A dark-eyed junco wearing a tag. The label on top identifies the tag.* Photo:
+Adam Fudickar.
 
-The same tools are used for every tag type: a charger, a base that connects a
-tag to a computer, **Tag Monitor** to configure and download, and **Tag View**
-to look at the data.
+*In the example*, each PresTag is taped as soon as it is started, and given a
+harness of about 42 to 44 mm, the size commonly used on juncos.
 
-## What the tag is doing
+[How to insulate a tag and fit the harness](../../use/field/insulate-and-harness.md)
 
-A tag reports its state to Tag Monitor whenever it sits in a base. These are
-the states you will see in a deployment:
+## Recover
 
-| State | Meaning |
-| --- | --- |
-| IDLE | Ready to be configured. |
-| CONFIGURED | Started, waiting for its schedule to begin logging. |
-| RUNNING | Logging. |
-| HIBERNATING | Started, but in a hibernation period of its schedule, not logging. |
-| FINISHED | Done: its schedule ended, or it was stopped. Its data is ready to download. |
-| ABORTED | Stopped after an error. Its data can still be downloaded. |
+When the bird is caught again, the harness is cut away and the tape lifted
+off the contacts with a wooden stick. Only recovered tags give data, so plan
+the number of tags with recapture in mind.
 
-Downloading and erasing a FINISHED or ABORTED tag returns it to IDLE, ready
-for its next deployment. For how a tag moves between these states, and what
-the firmware does in each, see the
-[System Architecture](../../design/architecture/index.md#the-tag-life-cycle).
+*In the example*, the juncos are recaptured in April. The tags reached the end
+of their schedule on 31 March and stopped logging.
 
-## Planning a study
+[How to recover a tag](../../use/field/recover-and-download.md)
 
-- **Plan for recapture.** Only recovered tags give data, so the number of tags
-  deployed sets an upper limit, not the size of the dataset.
-- **Match the run time to the recapture date.** Tag Monitor estimates how long
-  the battery and the memory will last for a configuration, and warns before
-  starting a tag that would run out before its schedule ends. Hibernation
-  periods stretch a deployment over seasons when you do not need data.
-- **Use UTC.** Every schedule time is in UTC, on a whole hour.
-- **Weigh the tag with its harness.** The whole package, tag, cell, insulation
-  and harness, is what the bird carries.
+## Download data
+
+Back at the computer, Tag Monitor downloads the tag's whole log into one
+SQLite file. The data stays on the tag until it is erased, so the tag is
+erased for its next use only once the file is safely copied.
+
+*In the example*, each PresTag's winter of pressure and temperature samples
+comes off as one `.db3` file per tag.
+
+[How to download the data](../../use/field/recover-and-download.md#download-the-data)
+
+## View data
+
+Tag View opens a downloaded file and plots what is in it against time. It
+recognizes the tag type from the file, so there is nothing to set up, and
+alongside the raw readings it derives views from them, such as altitude from
+pressure. The same file opens in R, Python or any tool that reads SQLite, for
+the analysis itself.
+
+*In the example*, Tag View plots each junco's pressure and temperature
+through the winter, and converts pressure to altitude: the bird's height,
+minute by minute, from November to March.
+
+[How to view the data](../../use/field/visualize.md)
