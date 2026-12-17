@@ -23,10 +23,10 @@ site_url: https://tag-designs.github.io/
 docs_dir: docs
 site_dir: site
 # true, unlike the other two sites in this project. The content writes
-# relative paths like ../images/x.png against Hugo's pretty URLs, where a
-# page lives at /docs/architecture/hardware/. Serving hardware.html in
-# /docs/architecture/ instead would make every one of those resolve a level
-# too high. This also keeps the published URLs identical to the Hugo site.
+# relative paths like ../images/x.png against directory URLs, where a page
+# lives at /design/architecture/hardware/. Serving hardware.html in
+# /design/architecture/ instead would make every one of those resolve a level
+# too high.
 use_directory_urls: true
 
 theme:
@@ -37,6 +37,10 @@ theme:
     # Styled tooltips for title attributes, e.g. the sourcing shown when
     # hovering over a tools and supplies thumbnail (main.py).
     - content.tooltips
+    # One tab per audience: Learn, Use, Design, About. A section's index.md
+    # is its landing page, so each tab opens on a page saying what is in it.
+    - navigation.tabs
+    - navigation.indexes
     - navigation.sections
     - navigation.top
     - search.highlight
@@ -85,10 +89,39 @@ plugins:
   # building/overview/ and building/software/ described host build steps the
   # software repository now documents itself. Their URLs may be cited, so they
   # redirect to the page that dispatches to the right repository.
+  # Every page that has moved keeps its old URL as a redirect, because old
+  # URLs may be cited, bookmarked or linked from the software and hardware
+  # sites. building/overview/ and building/software/ predate the reorganization:
+  # they described host build steps the software repository now documents
+  # itself. Add to this list whenever a page moves; never remove an entry.
   - redirects:
       redirect_maps:
-        building/overview/index.md: building/index.md
-        building/software/index.md: building/index.md
+        building/overview/index.md: design/repositories/index.md
+        building/software/index.md: design/repositories/index.md
+        # The reorganization into Learn / Use / Design / About (Phase 1).
+        background/index.md: learn/background/index.md
+        tags/index.md: learn/tags/index.md
+        bittag/index.md: learn/tags/bittag/index.md
+        tags/prestag/index.md: learn/tags/prestag/index.md
+        tags/imutag/index.md: learn/tags/imutag/index.md
+        userguides/index.md: use/index.md
+        userguides/fabrication/index.md: use/get-tags/index.md
+        userguides/fabrication/Tools/index.md: use/get-tags/tools/index.md
+        userguides/fabrication/tag_building.md: use/get-tags/tag-building.md
+        userguides/qtmon/index.md: use/field/configure.md
+        userguides/btviz/index.md: use/field/visualize.md
+        userguides/cli/index.md: use/software/command-line/index.md
+        userguides/preflight/index.md: use/field/index.md
+        userguides/legharness/index.md: use/field/harnesses/index.md
+        building/index.md: design/repositories/index.md
+        building/hardware/index.md: design/hardware/index.md
+        architecture/index.md: design/architecture/index.md
+        architecture/hardware.md: design/architecture/hardware.md
+        architecture/software.md: design/architecture/software.md
+        custom/index.md: design/custom-tag/index.md
+        license/index.md: about/license/index.md
+        Acknowledgement.md: about/acknowledgement.md
+        contact.md: about/contact.md
 
 extra_css:
   - stylesheets/extra.css
@@ -97,46 +130,63 @@ extra_javascript:
   - javascripts/mathjax.js
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
 
+# Organized by reader. Learn is for anyone finding out what tags are; Use is
+# for researchers who build, configure, deploy and recover tags; Design is for
+# people changing the hardware or software. The home page says the same thing
+# to readers, so keep the two in step.
+#
+# The software and hardware repositories publish their own sites under
+# /software/ and /hardware/. The external entries below are the contract URLs
+# those sites promise to keep: the software site splits user and developer
+# documentation; the hardware site is a single site. Pages here also link
+# deeper, to the specific reference a reader needs mid-task; those links are
+# checked weekly by .github/workflows/link-check.yml.
 nav:
-  - About: index.md
-  - Background: background/index.md
-  - Documentation:
-    # The software and hardware repositories publish their own sites under
-    # /software/ and /hardware/. The nav entries below are the contract URLs
-    # those sites promise to keep. The software site splits user and developer
-    # documentation; the hardware site is a single site, so it contributes one
-    # URL rather than two. Pages elsewhere on this site also link
-    # deeper, to the specific reference a reader needs mid-task; those deeper
-    # links are not validated by either build and want an external link
-    # checker in CI.
-    - Software Documentation:
-      - User Guide: https://tag-designs.github.io/software/user/
-      - Developer Docs: https://tag-designs.github.io/software/developer/
-    - Hardware Documentation: https://tag-designs.github.io/hardware/
+  - Home: index.md
+  - Learn:
+    - learn/index.md
+    - Background: learn/background/index.md
     - Tag Families:
-      - Overview: tags/index.md
-      - BitTag: bittag/index.md
-      - PresTag: tags/prestag/index.md
-      - IMUTag: tags/imutag/index.md
-    - User Guides:
-      - Overview: userguides/index.md
-      - Preparing for Flight: userguides/preflight/index.md
-      - Tag Configuration: userguides/qtmon/index.md
-      - Loop Harnesses: userguides/legharness/index.md
-      - Visualization: userguides/btviz/index.md
-      - Command-Line Tools: userguides/cli/index.md
-      - Tag Assembly:
-        - Overview: userguides/fabrication/index.md
-        - Tools and Supplies: userguides/fabrication/Tools/index.md
-        - Tag Building (wip): userguides/fabrication/tag_building.md
-    - Tag Architecture:
-      - Overview: architecture/index.md
-      - Hardware Architecture: architecture/hardware.md
-      - Software Architecture: architecture/software.md
-    - Installation:
-      - Overview: building/index.md
-      - Building Hardware: building/hardware/index.md
-    - Custom Tags: custom/index.md
-    - Licenses: license/index.md
-    - Acknowledgement: Acknowledgement.md
-    - Contacts: contact.md
+      - learn/tags/index.md
+      - BitTag: learn/tags/bittag/index.md
+      - PresTag: learn/tags/prestag/index.md
+      - IMUTag: learn/tags/imutag/index.md
+    - Experimental Tags:
+      - learn/experimental/index.md
+  - Use:
+    - use/index.md
+    # Get Tags is done once per tag; Preparing Tags for Flight for every
+    # deployment, and is the same for every tag type: what differs by type is
+    # the configuration and the sensor data, set out on the section's index.
+    - Get Tags:
+      - use/get-tags/index.md
+      - Building Tags (wip): use/get-tags/tag-building.md
+      - Calibration: use/get-tags/calibration.md
+      - Tools and Supplies (legacy): use/get-tags/tools/index.md
+    - Preparing Tags for Flight:
+      - use/field/index.md
+      - Charge: use/field/charge.md
+      - Configure: use/field/configure.md
+      - Insulate and Harness: use/field/insulate-and-harness.md
+      - Building Loop Harnesses: use/field/harnesses/index.md
+      - Recover and Download: use/field/recover-and-download.md
+      - Visualize: use/field/visualize.md
+    - Software:
+      - Command-Line Tools: use/software/command-line/index.md
+      - Software User Guide: https://tag-designs.github.io/software/user/
+  - Design:
+    - design/index.md
+    - Repositories and Builds: design/repositories/index.md
+    - System Architecture:
+      - design/architecture/index.md
+      - Hardware Architecture: design/architecture/hardware.md
+      - Software Architecture: design/architecture/software.md
+    - Hardware:
+      - design/hardware/index.md
+      - Hardware Documentation: https://tag-designs.github.io/hardware/
+    - Firmware and Host Software: https://tag-designs.github.io/software/developer/
+    - Designing a Custom Tag: design/custom-tag/index.md
+  - About:
+    - Licenses: about/license/index.md
+    - Acknowledgement: about/acknowledgement.md
+    - Contacts: about/contact.md

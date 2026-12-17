@@ -11,11 +11,50 @@ This project designs open hardware **archival data loggers** &mdash; *tags*
 &mdash; for birds too small to carry a GPS or telemetry tag. The tags weigh
 under a gram, record to on-board flash rather than transmitting, and are read
 out once the bird is recaptured. Three families are documented here:
-[BitTag](bittag/index.md) for season-long activity logging,
-[PresTag](tags/prestag/index.md) for barometric pressure and flight altitude,
-and [IMUTag](tags/imutag/index.md) for high-rate inertial sensing fine enough
+[BitTag](learn/tags/bittag/index.md) for season-long activity logging,
+[PresTag](learn/tags/prestag/index.md) for barometric pressure and flight altitude,
+and [IMUTag](learn/tags/imutag/index.md) for high-rate inertial sensing fine enough
 to resolve individual wingbeats. The board designs, firmware and host software
 are all open.
+
+## How this site is organized
+
+The documentation is arranged by what you want to do. The tabs at the top of
+every page lead to the same three places.
+
+<div class="grid cards" markdown>
+
+-   **[Learn](learn/index.md)**
+
+    ---
+
+    What archival tags are, why small birds need them, and what each tag
+    family records. Start here if you are new to the project.
+
+-   **[Use](use/index.md)**
+
+    ---
+
+    For researchers running a study: building tags from boards, configuring
+    them, fitting them to birds, and recovering and plotting the data.
+
+-   **[Design](design/index.md)**
+
+    ---
+
+    For people changing the tags: system architecture, board designs, tag
+    firmware and host software, and designing a new tag.
+
+</div>
+
+The detailed software and hardware references are published from their own
+repositories, as the
+[software user guide](https://tag-designs.github.io/software/user/), the
+[developer documentation](https://tag-designs.github.io/software/developer/)
+and the [hardware documentation](https://tag-designs.github.io/hardware/).
+Pages here link into them where you need them.
+
+## Why under a gram
 
 <div class="pure-g" markdown>
 
@@ -74,13 +113,10 @@ dark-eyed juncos ($20-25g$), pine siskins ($12-18g$), great tits ($16-21g$), and
 <span id="ref-cornelllabofornithology2019aab"></span>Cornell Lab of Ornithology (2019). All about birds. *All About Birds*. <https://www.allaboutbirds.org>
 {: .reference }
 
+## Annual Report
 
-
-
-
-
-
-
-
-
-
+The [2026 development report](reports/ultralight-tags-2026-annual-report.pdf)
+(PDF) summarizes the year's work: the new IMUTag, UIUCTag and CompassTag
+hardware, the firmware restructuring, the Rust host tools, and the bench and
+AI-assisted validation methods, with architecture and power measurements for
+each tag.

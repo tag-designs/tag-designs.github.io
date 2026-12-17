@@ -1,6 +1,6 @@
 """mkdocs-macros module: renders the tag-building tools and supplies tables.
 
-docs/userguides/fabrication/materials.yaml is the single source for every tool
+docs/use/get-tags/materials.yaml is the single source for every tool
 and supply. Each item is one entry, so a supplier or part number is fixed in
 one place however many assembly steps use it. The file's header documents the
 fields, and the page links to the file itself for readers who want the list.
@@ -12,10 +12,10 @@ from pathlib import Path
 
 import yaml
 
-MATERIALS = Path(__file__).parent / "docs/userguides/fabrication/materials.yaml"
+MATERIALS = Path(__file__).parent / "docs/use/get-tags/materials.yaml"
 # Relative to the YAML, which sits beside the page that renders it, so the
 # same path works as a link from that page.
-IMAGES = "Tools/images"
+IMAGES = "tools/images"
 KINDS = ("tool", "supply")
 REQUIRED = ("item", "kind", "steps")
 FIELDS = REQUIRED + ("spec", "comment", "supplier", "part_number", "url", "image")

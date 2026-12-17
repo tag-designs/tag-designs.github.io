@@ -30,6 +30,10 @@ cmake --build build --target docs        # site into build/site
 | --- | --- |
 | `mkdocs.yml` | Site configuration and the full `nav` |
 | `docs/` | The pages, with each page's images beside it |
+| `docs/learn/` | What tags are: background, tag families, experimental tags |
+| `docs/use/` | For researchers: getting tags, software, deployment |
+| `docs/design/` | For designers: repositories, architecture, custom tags |
+| `docs/about/` | Licenses, acknowledgement, contacts |
 | `docs/stylesheets/extra.css` | Two-column grids, floated figures, reference lists |
 | `check_links.py` | Resolves every relative reference in a build against disk |
 | `tikz/`, `tex-images/` | LaTeX sources for the architecture diagrams |
@@ -44,10 +48,15 @@ manual run from the Actions tab builds only, unless the deploy box is ticked.
 ## Notes
 
 **`use_directory_urls` is `true`**, unlike the MkDocs sites in the `software`
-repository. Pages are served at `/docs/architecture/hardware/` rather than as
-`.html` files. The content writes relative paths like `../images/x.png` that
-depend on it, and it keeps published URLs unchanged from the previous Hugo
-site.
+repository. Pages are served at `/design/architecture/hardware/` rather than
+as `.html` files. Raw HTML in the content writes relative paths like
+`../images/x.png` that depend on it.
+
+**Moving a page.** Add the old path to the `redirects` map in `mkdocs.yml`,
+because old URLs may be cited or linked from the other two sites. Raw HTML
+`src` and `href` paths resolve against the page's served URL, not its source
+file, so they change when a page moves to a different depth; `check_links.py`
+catches any that were missed.
 
 **Citations are plain text.** Inline references are author-year links into a
 reference list at the foot of each citing page. There is no citation plugin;

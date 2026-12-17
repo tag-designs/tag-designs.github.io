@@ -27,9 +27,16 @@ rewritten against the current proto definitions and now lives at
 `software/host/docs/src/reference/config-files.md`.
 
 **Replaced in place.** `building/index.md` is the previous version of a page
-that still exists on the site. It described a monolithic repository at
+that still exists on the site, now at `design/repositories/`. It described a monolithic repository at
 `git.iu.edu/geobrown/Nanotag-paper` that no longer exists; the current page
 points at the three repositories instead.
+
+**Rewritten for every tag type.** `userguides/preflight/` was the BitTag
+field guide by Jiawei Chen and Tim Greives, written for the Qt monitor and the
+Bit Tag Visualizer. Its steps are now the Preparing Tags for Flight section,
+`docs/use/field/`, written once for every tag type around Tag Monitor and Tag
+View. Its photographs of the charger, base and insulation moved there; the
+screenshots of the retired programs stayed here.
 
 Once the replacements have been checked, this directory can go. Its history is
 in git either way.
