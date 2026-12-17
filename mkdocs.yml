@@ -146,6 +146,7 @@ nav:
   - Learn:
     - learn/index.md
     - Background: learn/background/index.md
+    - How Tags Are Used: learn/how-tags-are-used/index.md
     - Tag Families:
       - learn/tags/index.md
       - BitTag: learn/tags/bittag/index.md

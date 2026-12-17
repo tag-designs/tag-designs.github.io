@@ -16,10 +16,68 @@ Make one configuration for the study and save it to a file
 tag attached. Opening the same file for every tag gives a batch identical
 settings, and keeps a record of what they were set to.
 
-A configuration is for one tag type. The schedule is common to all of them.
-Every schedule time is in **UTC** and on a whole hour, and a schedule can
-include hibernation periods when the tag does not log. The other settings
-depend on the tag type; see
+A configuration is for one tag type. Every type except IMUTag has a
+**Logging Schedule**: when logging starts and ends, and hibernation periods
+when the tag does not log. Every schedule time is in **UTC** and on a whole
+hour. The other settings depend on the tag type.
+
+### Settings for each tag type
+
+=== "BitTag"
+
+    - **Log format** (*BitTag Internal Log*): how activity is recorded. One bit
+      a second gives the finest detail but fills the memory in about 10 days; a
+      count per minute lasts about 98 days, and a count per five minutes (the
+      default) about 340 days. Choose the coarsest format that still answers
+      your question.
+    - **Activity Wakeup**: the thresholds that decide what counts as movement.
+      Leave **Inactivity Samples** at 8 or more; fewer breaks sustained
+      movement into fragments and under-records it.
+
+    See [BitTag](../../learn/tags/bittag/index.md) for what the formats mean,
+    and Tag Monitor's
+    [BitTag settings](https://tag-designs.github.io/software/user/apps/tagmonitor.html#bittag)
+    for each field.
+
+=== "PresTag"
+
+    - **Period**, in the schedule: seconds between pressure samples, 1 to 300
+      (default 60). A shorter period gives a finer altitude track but uses the
+      memory and the battery faster.
+    - **High-resolution pressure**: keeps the sensor's full reading. It costs
+      memory (about a fifth), not battery.
+    - **Low-noise conversion**: roughly halves the sensor's noise, for about 50%
+      more battery per sample. Combine it with high resolution, or the coarser
+      steps hide the gain.
+
+    See [PresTag](../../learn/tags/prestag/index.md#pressure-precision-and-accuracy)
+    for what each option gives in altitude, and Tag Monitor's
+    [PresTag settings](https://tag-designs.github.io/software/user/apps/tagmonitor.html#prestag).
+
+=== "IMUTag"
+
+    - **Start Delay** instead of a schedule: logging begins 0 to 120 minutes
+      after **Start** and runs until the tag is stopped or its memory or
+      battery runs out, which takes hours, not months.
+    - **Sample Rate**, 100 to 1600 Hz: faster rates fill the memory and use the
+      battery faster.
+    - **Accelerometer Range** and **Gyro Range**: the largest motion measured.
+
+    Calibrate the magnetometer before the first deployment; see
+    [Calibration](../get-tags/calibration.md). See
+    [IMUTag](../../learn/tags/imutag/index.md) for choosing a rate and range,
+    and Tag Monitor's
+    [IMUTag settings](https://tag-designs.github.io/software/user/apps/tagmonitor.html#imutag).
+
+=== "Experimental tags"
+
+    UIUC Tag and BitTagNG have an **Activity Wakeup** panel with a threshold
+    and a sample count; UIUC Tag records pressure once a minute with no period
+    to set. CompassTag has only the schedule. See
+    [Experimental Tags](../../learn/experimental/index.md) and Tag Monitor's
+    [settings by tag type](https://tag-designs.github.io/software/user/apps/tagmonitor.html#settings-by-tag-type).
+
+For what each type records, see
 [what differs by tag type](index.md#what-differs-by-tag-type).
 
 ## Each tag
