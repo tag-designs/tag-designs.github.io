@@ -38,6 +38,8 @@
 - item: Food dehydrator with silicone mats
   kind: tool
   steps: [2, 4]
+  spec: Elite Gourmet 5-Tray Digital Food Dehydrator
+  url: https://www.amazon.com/dp/B0FKWH79JG
   image: dehydrator.jpg
 
 - item: Microscope (boom, zoom)
@@ -111,7 +113,7 @@
 
 - item: Tweezers, fine point (ESD-14 style, set)
   kind: tool
-  steps: [1, 2]
+  steps: [1, 2, 3]
   spec: fine point, but buy a set
   part_number: ESD-14
   image: esd14.jpg
@@ -125,8 +127,9 @@
 - item: Acetone, 99.9% (nail polish remover)
   kind: supply
   steps: [3]
+  image: acetone.webp
 
-- item: Binary image
+- item: Binary tag image
   kind: supply
   steps: [1]
   supplier: Tag Designs
@@ -135,6 +138,7 @@
   kind: supply
   steps: [4]
   supplier: MG Chemicals
+  image: 832fxt.webp
   part_number: 832FXT
 
 - item: Disposable medicine cups
@@ -145,6 +149,8 @@
 
 - item: Disposable touch-up paint brushes
   kind: supply
+  url: https://www.amazon.com/dp/B0BD7M22Q6
+  image: touch-up-brush.jpeg
   steps: [4]
 
 - item: Flat wooden coffee stirrers
@@ -157,7 +163,7 @@
   steps: [2]
   spec: precut pieces
   comment: disposable hangers for the tags while the coating dries
-  image: floralwire.png
+  image: floralwire.webp
 
 - item: Flux cleaner
   kind: supply
@@ -199,6 +205,8 @@
   kind: supply
   steps: [2]
   comment: for protecting the pressure sensor
+  spec: DMiotech 200 Pack 2mm ID White Screw Thread Protectors Rubber End Caps Bolt Covers for Screw Bolt Furniture Pipe 
+  url: https://www.amazon.com/dp/B0B59L2QSX
   image: end_caps.jpg
 
 - item: Solder, 0.3 mm

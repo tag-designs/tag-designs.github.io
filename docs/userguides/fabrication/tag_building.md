@@ -24,23 +24,20 @@ The following image illustrates two tags as received from the fab house.  Notice
 While the processors on tags have internal unique identifiers (UUIDs), it is important that the tags be 
 labeled prior to use with a convenient two character code.  We use Brother Ptouch label makers with TZe label material. These hold up well once the tags are coated and are not damaged by the heat used for curing coatings.   We prefer white letters on black labels to minimize bright spots on the tag.  9 point serif fonts with underlining produce labels that fit well on the processor (typically the largest on a tag).  A pair of small sharp scissors and fine point tweezers are needed for cutting and positioning the labels. A flat coffee stirrer is handy for smoothing the label once applied.
 
+
 3) Programming
 
 Tags are programmed using the tagprogram application.  The use of this is described in the software manual pages.  For the current discussion, the important detail is that, when programming a tag, the previously applied label is supplied.  The programmer stores this in a CSV file along with the tag UUID, the specific firmware that was programmed onto the tag, and the results of running the on-chip tests.
+
+Before programming a batch of tags, you can select (and create) a new file for storing the data (Station->Choose Record File).  The stored data include the tag label (which you supply), the tag type, the unique id, test results, and other data about the tag and its firmware.  This record is useful if a tag loses its label or there are issues in use.  After assembling the tag with a battery, you should rerun the tests with tagprogram (no need to reprogram) to synchronize its clock and ensuring that the assembly process did not damage the tag.
 
 
 
 ![tag programmer](Tools/images/tagprogrammer.png)
 
-
-
-
-
-
 ### Tools and Supplies
 
 {{ materials(1) }}
-
 
 ## 2. Coat PCB
 
@@ -81,11 +78,11 @@ The coating process is simple -- dip the tags in the coating (the extra hook is 
 
 ![coated tag](Tools/images/tag_after_coating.jpg)
 
-It is important to clean the holes and battery mounting areas before heat curing.  The set of tools needed are an x-acto knife, pin vise with 1mm (or smaller) drill bit, and fine tweezers.
+After air drying, remove any masking tape.  It is important to clean the holes and battery mounting areas before heat curing.  The set of tools needed are an x-acto knife, pin vise with 1mm (or smaller) drill bit, and fine tweezers.
 
 ![cleaning tools](Tools/images/cleaning_tools.jpg)
 
-Once the tags are cleaned of excess coating, they need to be heat cured.  For this we use a simple food dehydrator -- make sure it can heat to at least 65C. We also use appropriately sized silicone mats.  The elite gourmet we use works well:
+Once the tags are cleaned of excess coating, they need to be heat cured.  For this we use a simple food dehydrator -- make sure it can heat to at least 80C. We also use appropriately sized silicone mats.  The elite gourmet we use works well:
 
 ![dehydrator](Tools/images/dehydrator.jpg)
 
@@ -93,8 +90,7 @@ Arrange the tags on trays (with silicone mats)
 
 ![silicone mats](Tools/images/silicone_mats_with_tag.jpg)
 
-Cure at 65C for 17 hours.  Note in the preceding photo we did not adequately remove the coating from the battery mounting area -- the coating after curing was rock hard and challenging to remove !
-
+Cure at 80C for 17 hours.  Note in the preceding photo we did not adequately remove the coating from the battery mounting area -- the coating after curing was rock hard and challenging to remove !
 
 ### Tools and Supplies
 
@@ -102,17 +98,63 @@ Cure at 65C for 17 hours.  Note in the preceding photo we did not adequately rem
 
 ## 3. Prepare Batteries
 
+The batteries we use for all of the tags except the IMUtag are small
+LiMnSi cells that are bare metal which must be coated to prevent short circuits.
+
+![ms621](Tools/images/ms621.webp)
+
+For coating, we use a standard "liquid tape" thinned with acetone.
+
+![liquid tape](Tools/images/batterycoatingmaterials.jpg)
+
+The process is simple, but some care must be taken to avoid excess liquid tape on the battery contacts.  First we use green masking tape to wrap the contacts.
+
+![battery contacts wrapped](Tools/images/batterytapestage1.jpg)
+
+Then, using a longer piece of tape hang them from a convenient drying spot.
+
+![batteries hanging](Tools/images/batterieshanging.jpg)
+
+Pour some liquid tape into a small disposable cup and thin it with a small amount of acetone.  The goal is to make it just thin enough to coat the batteries by dipping -- some experimentation is needed.  The batteries are then dipped into the coating.
+
+![coated batteries](Tools/images/coatedbatteries.jpg)
+
+After the batteries have dried overnight, carefully remove the tape - using an xacto knife and scisors as needed. liquid tape is very flexible - so this can be challenging. Especially if care was not taken during the coating process!
+
 ### Tools and Supplies
 
 {{ materials(3) }}
 
 ## 4. Final Assembly
 
+The final assembly process consists of the following steps (photos needed)
+
+1) Solder the batteries to the tags
+2) Clean with flux cleaner.
+3) apply epoxy to battery terminals and over flash chip
+4) Cure at 45c for 17 hours
+
+Soldering the batteries is best achieved under a microscope with a good quality temperature controlled soldering iron.  Although I primarily use rosin core leaded solder, you may prefer to used lead free solder.
+
+To hold the batteries in place, I secure them to the tags with a wrap of green tape.  After examining under the microscope to ensure proper alignment, I solder each tab in sequence. I typically use my thumb on the battery to ensure that the battery terminal remains flush with the tag contact while the solder cools.
+
+Remove the tape and inspect the joints.  Then clean the area with flux cleaner.
+
+Once a batch of tags are ready, put a small amount of 832fxt epoxy into a disposable cup -- while you don't need much for the coating, put enough in the cup that it will mix properly.   Although I initially used mixing tips, this isn't needed.  Mix carefully with a coffee stirrer -- at least 60 seconds.  The epoxy is too thin to use at this point.  Heat cure it at 45C for 15-30 minutes until it begins to thicken (check after 15 minutes).
+
+![epoxy](Tools/images/832fxt.webp)
+
+Using a small touch up brush, coat the battery terminals and any flash memory chip with epoxy.  Be careful not to plug the tag mounting holes or to get epoxy in a pressure sensor.
+
+![touch up brush](Tools/images/touch-up-brush.jpeg)
+
 ### Tools and Supplies
 
 {{ materials(4) }}
 
 ## 5. Test and Record Parameters
+
+Using the tagprogram application, retest each tag recording the test results in your selected file.
 
 ### Tools and Supplies
 
