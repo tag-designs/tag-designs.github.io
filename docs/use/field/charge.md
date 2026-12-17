@@ -82,7 +82,8 @@ keeps its charge for one to two months before it needs charging again.
 IMUTag runs from a 12 mAh LiPo cell rather than a coin cell, and charges on
 the [tagbase-lipo](https://tag-designs.github.io/hardware/bases/tagbase-lipo-v1.html)
 base, which carries a LiPo charger. It is the same base IMUTag is configured
-and downloaded on. Seat the tag in it as for any tag.
+and downloaded on. Seat the tag in it as for any tag. A charge takes several
+hours; leave the tag on the base until the base indicates that it is charged.
 
 !!! danger "Never charge an IMUTag on the Multicharger"
 

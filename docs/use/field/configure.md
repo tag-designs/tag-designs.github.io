@@ -30,7 +30,7 @@ depend on the tag type; see
    below the tabs shows the tag's type, state, clock offset, voltage and
    self-test result.
 3. **Check the voltage.** A coin-cell tag below 3.0 V will log for less than
-   it should: recharge it first.
+   it should, whatever its cell type: recharge it first.
 4. **Check the state is IDLE.** A tag that still holds data from an earlier
    deployment must be [downloaded](recover-and-download.md) and erased first.
 5. **Synchronize the clock** (**Tag ▸ Synchronize Clock**) and **run the

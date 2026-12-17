@@ -1,6 +1,6 @@
 # Building Loop Harnesses
 
-# Guide to Building Leg Loop Harness For Activity Loggers
+A guide to building leg-loop harnesses for activity loggers.
 
 *This material adapted from guide written by Dillon Gaugon*
 
