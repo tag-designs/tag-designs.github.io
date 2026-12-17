@@ -110,17 +110,19 @@
 - item: Silicone mats, perforated
   kind: tool
   steps: [2, 4]
+  spec: 5" x 7" (13 cm x 18 cm)
   comment: line the dehydrator trays
   url: https://www.amazon.com/dp/B0CTMFXBR7
+  image: silicone-mat.webp
 
 - item: Soldering station with fine tip
   kind: tool
   steps: [4]
-  spec: FX-971 replaces the discontinued FX-951; an FX-951 with a T15-IL tip works too
-  supplier: Hakko
-  part_number: FX971-010
-  url: https://www.digikey.com/en/products/detail/american-hakko-products-inc/FX971-010/18625712
-  image: solderingstation.png
+  spec: any temperature-controlled station with a fine conical tip; a Hakko FX-951 with a T15-IL tip works too
+  supplier: Sugon
+  part_number: A9
+  url: https://www.amazon.com/dp/B09QG887ZD
+  image: sugon-a9.webp
 
 - item: Spreadsheet
   kind: tool

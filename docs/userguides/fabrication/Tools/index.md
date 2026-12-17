@@ -64,9 +64,9 @@ elastic cord is needed for building harnesses.  See
 The process of assembling tags includes soldering on batteries and applying insulation.  There are two types of insulation used -- the batteries are covered in 1mil kapton tape and, after soldering, the entire assembly is dipped into a urethane coating.
 
 <div class="clearfix">
-<img src="images/solderingstation.png#floatright" alt="soldering station" width=30%>
+<img src="images/sugon-a9.webp#floatright" alt="Sugon A9 soldering station" width=30%>
 
-**Soldering Station** for the fine level assembly required it essential to use a high quality temperature controlled soldering iron with a fine-pitched tip.  In our lab we use the Hakko FX-951 soldering station with fine conical tips (e.g. 0.2mm T15-IL) for most work
+**Soldering Station** for the fine level assembly required it is essential to use a high quality temperature controlled soldering iron with a fine-pitched tip.  The [Sugon A9](https://www.amazon.com/dp/B09QG887ZD) is a cost-effective choice.  In our lab we have used the Hakko FX-951 soldering station with fine conical tips (e.g. 0.2mm T15-IL), which also works well.
 </div>
 
 <div class="clearfix">
