@@ -81,9 +81,9 @@ set when you configure a tag, and what comes back in its log.
 | --- | --- | --- | --- |
 | [BitTag](../../learn/tags/bittag/index.md) | Log format (how activity is aggregated), activity wakeup | Activity, aggregated from one bit per second; voltage; temperature | Coin |
 | [PresTag](../../learn/tags/prestag/index.md) | Sample period, pressure sensor | Pressure and temperature; voltage | Coin |
+| [UIUC Tag](../../learn/tags/uiuctag/index.md) | Activity wakeup | Activity in 20 s parts of each minute, and pressure and temperature once a minute; voltage | Coin |
 | [IMUTag](../../learn/tags/imutag/index.md) | Start delay in place of a schedule; IMU rates and ranges | Acceleration, rotation, magnetic field, pressure, temperature | LiPo, charged on the tagbase-lipo base |
 | [CompassTag](../../learn/experimental/index.md) | None | Activity; acceleration and magnetic field, giving heading | Coin |
-| [UIUC Tag](../../learn/experimental/index.md) | Activity wakeup | Activity, and pressure and temperature once a minute | Coin |
 | [BitTagNG](../../learn/experimental/index.md) | Activity wakeup | Activity, as BitTag | Coin |
 
 For each tag type's settings, see Tag Monitor's

@@ -14,8 +14,7 @@ converts to altitude, so a PresTag record is an altitude profile: how high
 the bird flew, and when it climbed and descended.
 
 It carries no accelerometer. A study that needs both altitude and activity
-from one tag is what the [UIUC Tag](../../experimental/index.md), still
-experimental, is for.
+from one tag is what the [UIUC Tag](../uiuctag/index.md) is for.
 
 ## Sensor, memory and clock
 

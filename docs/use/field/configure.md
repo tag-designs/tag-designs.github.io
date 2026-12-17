@@ -54,6 +54,18 @@ hour. The other settings depend on the tag type.
     for what each option gives in altitude, and Tag Monitor's
     [PresTag settings](https://tag-designs.github.io/software/user/apps/tagmonitor.html#prestag).
 
+=== "UIUC Tag"
+
+    - **Activity Wakeup**: a **Wakeup Threshold** (0.20 to 0.70 g) that decides
+      what counts as movement, and **Inactivity Samples** (default 8). Leave the
+      samples at the default; fewer under-record sustained movement.
+    - There is no pressure period: pressure and temperature are read once a
+      minute, with the activity.
+
+    See [UIUC Tag](../../learn/tags/uiuctag/index.md#what-you-set), and Tag
+    Monitor's
+    [UIUCTag settings](https://tag-designs.github.io/software/user/apps/tagmonitor.html#uiuctag-and-bittag-ng).
+
 === "IMUTag"
 
     - **Start Delay** instead of a schedule: logging begins 0 to 120 minutes
@@ -71,9 +83,8 @@ hour. The other settings depend on the tag type.
 
 === "Experimental tags"
 
-    UIUC Tag and BitTagNG have an **Activity Wakeup** panel with a threshold
-    and a sample count; UIUC Tag records pressure once a minute with no period
-    to set. CompassTag has only the schedule. See
+    BitTagNG has the same **Activity Wakeup** panel as UIUC Tag, a threshold
+    and a sample count. CompassTag has only the schedule. See
     [Experimental Tags](../../learn/experimental/index.md) and Tag Monitor's
     [settings by tag type](https://tag-designs.github.io/software/user/apps/tagmonitor.html#settings-by-tag-type).
 

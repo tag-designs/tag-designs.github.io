@@ -1,7 +1,8 @@
 ---
 description: >-
-  The three tag families: BitTag activity logging at 1 Hz for a season,
-  PresTag barometric pressure and temperature, IMUTag accelerometer,
+  The four tag families: BitTag activity logging at 1 Hz for a season,
+  PresTag barometric pressure and temperature, UIUC Tag activity and pressure
+  together, IMUTag accelerometer,
   gyroscope and magnetometer at 100-1600 Hz.
 ---
 
@@ -11,18 +12,18 @@ A tag is a small archival data logger: it records to on-board memory and has no
 radio, so the data comes back only when the bird does. What separates one
 family from another is what it senses and how fast.
 
-Three families have moved past prototype and are documented here. Others have
+Four families have moved past prototype and are documented here. Others have
 been built and measured but are not yet ready to deploy; they are listed under
 [Experimental Tags](../experimental/index.md).
 
-| | [BitTag](bittag/index.md) | [PresTag](prestag/index.md) | [IMUTag](imutag/index.md) |
-| --- | --- | --- | --- |
-| Senses | Movement | Barometric pressure | Movement, rotation, magnetic field, pressure |
-| Records | One activity bit per second, aggregated | Pressure and temperature at a set period | Acceleration, rotation, magnetic field, pressure, temperature |
-| Answers | When was the animal active? | How high was it, and when did it climb or descend? | How did it move, wingbeat by wingbeat? |
-| Sample rate | 1 Hz, aggregated to 1 s – 5 min | One sample every 1 – 300 s | 100 – 1600 Hz |
-| Deployment | Most of a year | Over a year at one sample a minute; less at shorter periods | Hours of continuous recording |
-| Cell | Coin cell | Coin cell | LiPo |
+| | [BitTag](bittag/index.md) | [PresTag](prestag/index.md) | [UIUC Tag](uiuctag/index.md) | [IMUTag](imutag/index.md) |
+| --- | --- | --- | --- | --- |
+| Senses | Movement | Barometric pressure | Movement and barometric pressure | Movement, rotation, magnetic field, pressure |
+| Records | One activity bit per second, aggregated | Pressure and temperature at a set period | Activity in 20 s parts of each minute, with pressure and temperature once a minute | Acceleration, rotation, magnetic field, pressure, temperature |
+| Answers | When was the animal active? | How high was it, and when did it climb or descend? | When was it active, and how high was it then? | How did it move, wingbeat by wingbeat? |
+| Sample rate | 1 Hz, aggregated to 1 s – 5 min | One sample every 1 – 300 s | One record a minute | 100 – 1600 Hz |
+| Deployment | Most of a year | Over a year at one sample a minute; less at shorter periods | About a year | Hours of continuous recording |
+| Cell | Coin cell | Coin cell | Coin cell | LiPo |
 
 The trade running through that table is between resolution and endurance. A
 BitTag spends one bit per second and lasts a season; an IMUTag resolves
@@ -36,7 +37,7 @@ for altitude: **precision** (how much one reading scatters) sets the smallest
 climb or descent you can see, and **accuracy** sets how well absolute
 altitude is known. Near sea level, 1 Pa is about 8 cm of altitude.
 
-| | [PresTag](prestag/index.md) | [UIUC Tag](../experimental/index.md) | [IMUTag](imutag/index.md) |
+| | [PresTag](prestag/index.md) | [UIUC Tag](uiuctag/index.md) | [IMUTag](imutag/index.md) |
 | --- | --- | --- | --- |
 | Sensor | ST LPS27HHTW | Bosch BMP585 | Bosch BMP581 |
 | Scatter per reading | 1.85–4.4 Pa, by option (15–35 cm) | 0.41 Pa (3 cm)* | 0.41 Pa (3 cm)* |
@@ -56,7 +57,7 @@ altitude only to several metres, and the weather moves it more than that.
 
 ## Using them
 
-All three are charged, configured, deployed and downloaded the same way, with
+All four are charged, configured, deployed and downloaded the same way, with
 the same tools, and their data arrives in the same format; see
 [Preparing Tags for Flight](../../use/field/index.md). The processors, sensors
 and boards are described on the

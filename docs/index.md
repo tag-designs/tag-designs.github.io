@@ -10,9 +10,10 @@ description: >-
 This project designs open hardware **archival data loggers** &mdash; *tags*
 &mdash; for birds too small to carry a GPS or telemetry tag. The tags weigh
 under a gram, record to on-board flash rather than transmitting, and are read
-out once the bird is recaptured. Three families are documented here:
+out once the bird is recaptured. Four families are documented here:
 [BitTag](learn/tags/bittag/index.md) for season-long activity logging,
 [PresTag](learn/tags/prestag/index.md) for barometric pressure and flight altitude,
+the [UIUC Tag](learn/tags/uiuctag/index.md) for activity and altitude together,
 and [IMUTag](learn/tags/imutag/index.md) for high-rate inertial sensing fine enough
 to resolve individual wingbeats. The board designs, firmware and host software
 are all open.
