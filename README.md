@@ -50,10 +50,44 @@ cmake --build build --target docs        # site into build/site
 | `bibliography/` | Zotero exports the reference lists were generated from |
 | `attachments/` | Files kept with the project but not published |
 
+## Which site a page belongs on
+
+The project's documentation is three sites, each published from the
+repository whose work it describes. Every page has one home; the others link
+to it rather than copy it, because copies drift.
+
+| Content | Home | Published at |
+| --- | --- | --- |
+| What the project is; what tags are and how they are used; tag families and experimental tags, for users | this repository | <https://tag-designs.github.io/> |
+| Building, calibrating, charging, configuring, harnessing, downloading and viewing tags: the steps, for every tag type | this repository, `docs/use/` | `/use/` |
+| The system architecture, at the level of one page | this repository, `docs/design/architecture/` | `/design/architecture/` |
+| Board and mechanical designs, per-board hardware detail, datasheets, fabrication | `hardware` | `/hardware/` |
+| What each desktop application and command-line tool does, field by field; log and file formats | `software`, `host/docs/` | `/software/user/` |
+| Firmware and host internals, design documents, decisions, measurements, API reference | `software`, next to the code | `/software/developer/` |
+
+Rules that keep it that way:
+
+- **Measured figures live with the measurements**, in the `software`
+  repository's design documents and endurance files, and the hardware
+  repository's datasheets. Run-time tables reach this site only as generated
+  data (see [Building](#building)). Any other figure quoted here should say
+  where it comes from, so it can be checked when the source changes.
+- **Steps live here; field-by-field reference lives with the tool.** A page in
+  `docs/use/` says what to do and why, and links to the tool's guide for every
+  field and menu.
+- **A page that moves leaves a redirect**, here in `mkdocs.yml`, because the
+  other two sites link to this one.
+- **The other sites share a "Tag Designs" nav group** linking back here and to
+  each other. Keep it the same in `hardware/docs/mkdocs.yml`,
+  `software/host/docs/mkdocs.yml` and `software/docs/developer/mkdocs.yml`.
+
 ## Publishing
 
-`.github/workflows/pages.yml` builds and deploys on every push to `main`. A
-manual run from the Actions tab builds only, unless the deploy box is ticked.
+`.github/workflows/pages.yml` builds and deploys on every push to `main`, and
+every Monday, to pick up run-time tables changed in the `software`
+repository. A manual run from the Actions tab builds only, unless the deploy
+box is ticked. The family pages need the `software` user guide's
+`data/endurance-tables.json` to be published first.
 
 ## Notes
 

@@ -24,6 +24,11 @@ tags to how they are set up, follows from that.
 | Download | Lab | [Download](../../use/field/recover-and-download.md) the log to a single SQLite file, check it, then erase the tag for its next use. |
 | Analyse | Desk | [Look at the data](../../use/field/visualize.md) in Tag View, then read the same file from R, Python or any tool that reads SQLite. |
 
+![A dark-eyed junco held in the hand, seen from above, with a tag on its back](images/junco-with-tag.jpg){ width="480" }
+
+*A dark-eyed junco wearing a tag. The tag sits on the bird's back, mostly
+hidden by its feathers; the label on top identifies the tag.*
+
 The same tools are used for every tag type: a charger, a base that connects a
 tag to a computer, **Tag Monitor** to configure and download, and **Tag View**
 to look at the data.

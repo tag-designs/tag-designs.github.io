@@ -39,8 +39,8 @@ jobs:
       - name: Check links
         uses: lycheeverse/lychee-action@v2
         with:
-          # --scheme keeps this to web links. archive/ and Licenses/ are not
-          # published and are left out on purpose.
+          # --scheme keeps this to web links. Licenses/ is not published and is
+          # left out on purpose.
           #
           # 429 is accepted because a rate-limited host has told us nothing
           # about the link, and GitHub rate-limits anonymous requests hard
