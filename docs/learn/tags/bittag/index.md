@@ -108,21 +108,6 @@ same bird confirmed the migration. (Figure courtesy of Alex Jahn.)
   <figcaption>Robin migration</figcaption>
 </figure>
 
-<div markdown>
-
-Activity is often read as an **actogram**: rows of 48-hour windows, each row
-starting a day after the last, so every day appears twice, once on the right
-of one row and again on the left of the next. Daily rhythms, and how they
-shift, line up down the page. This one was made with the project's earlier
-visualizer.
-
-</div>
-
-<figure markdown>
-  ![A BitTag actogram](images/actogram.png)
-  <figcaption>BitTag actogram</figcaption>
-</figure>
-
 </div>
 
 ## Using one
