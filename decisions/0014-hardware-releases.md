@@ -1,7 +1,7 @@
 ---
 type: decision
 status: proposed
-summary: A hardware release is a design change made for fabrication, numbered per design and tagged by category (tag, case, support); an order is one run of a release at one fab (JLCPCB, PCBWay or CircuitHub) and records what that fab received; the release's KiCad sources are its primary artifact and must stand alone; a case releases only when a geometry fingerprint changes; firmware names the releases it supports. CI's blocking checks and the programming record are still open.
+summary: A hardware release is a design change made for fabrication, numbered per design and tagged by category (tag, case, support); an order is one run of a release at one fab, kept in an order database (what, how many, from whom, when, thickness, board text) built from each fab's order history; the release's KiCad sources are its primary artifact and must stand alone; a case releases only when a geometry fingerprint changes; firmware records the board and its assumed release in the image's identity record. Ends with a plan of separate work items; CI's blocking checks are still open.
 ---
 
 # 0014. Hardware releases and orders
@@ -33,9 +33,17 @@ The firmware's tie to hardware is weak:
 - A firmware board directory's `hardware.json` points at the contract on
   hardware's `main` ([0012](0012-board-contracts.md)), which is not
   versioned.
-- A tag reports `BOARD_NAME` but no revision.
-- Programming a field tag records the image hash (`flash_release.py`), but
-  not the board's hardware.
+- Every image's identity record already carries two board strings: `board`
+  (the firmware board directory, entry 0x0103) and `board_revision` (entry
+  0x0105, from `TAG_IDENTITY_BOARD_REVISION`). No build sets the second, so it
+  is empty in every image.
+- Programming a field tag records the image hash and the label the operator
+  gives (`flash_release.py --label`), but not the board's hardware release.
+
+Each fab's account keeps the history of every order: its date, quantity and
+spec, and the files it was given. JLCPCB and PCBWay are reached through their
+web sites; CircuitHub also has an MCP server. Nothing in the repositories
+lists what was ordered.
 
 There are three kinds of thing to release: tags, tag cases, and support
 hardware (bases and chargers).
@@ -58,10 +66,22 @@ hardware (bases and chargers).
 ### Orders
 
 - **An order is one run of a release at one fab.** It records:
-  - the fab, the date and the quantity;
-  - the order spec: layers, thickness, finish, via and trace process, mask
-    colour, assembly side;
+  - which board: the design, its release, and the **board text**, meaning the
+    name and revision printed on the board's silkscreen, which is how a board
+    in hand is matched to its order;
+  - from whom: the fab, and its order number;
+  - when: the date ordered and the date received;
+  - how many: ordered and received, and whether assembled;
+  - the order spec: layers, **thickness**, finish, via and trace process,
+    mask colour, assembly side;
   - what the fab received.
+- **The order database is the list of every order.** It is one file, one
+  order per entry, and it is the only home of these facts. A release's notes
+  and the board pages link to it.
+- **The thickness ordered is recorded, not assumed.** The design's thickness
+  comes from its `.kicad_pcb`, through `boards.json`, but the fab is told the
+  thickness separately. An order whose thickness differs from the design's is
+  flagged, because a case is fitted to the design's thickness.
 - A reorder, at the same fab or another, is a new order of the same release,
   not a new release. Orders are added to an existing release without a new
   tag.
@@ -133,6 +153,19 @@ A firmware board directory's `hardware.json` names a design and its
 supported releases, rather than `main`. The board-file check runs against
 each named release's frozen contract, published under `/hardware/data/`.
 
+### The programming record
+
+- **The image records the board and its assumed release** in the identity
+  record's existing strings: `board` stays the firmware board directory, and
+  `board_revision` becomes `<design>/r<N>`, the release the build assumes. It
+  is set from the board directory's `hardware.json`.
+- **"Assumed"**, because an image cannot know which board it is on: the
+  identity record says what the build was made for. `tag-info` reports it, and
+  `flash_release.py` writes it into the programming record beside the label
+  and the image hash.
+- The label is what joins a programmed tag to the order database: the board
+  text and the order say which release the label's board really is.
+
 ## Still open
 
 - **Which checks block a release tag.** The candidates are:
@@ -142,13 +175,39 @@ each named release's frozen contract, published under `/hardware/data/`.
   - the fingerprint compared with the previous release's.
 
   DRC and ERC need KiCad, which only the weekly figures job's container has.
-- **How an order is recorded.** Proposed: a script or skill that adds the
-  order's files and spec to the release, and commits the package under that
-  fab's directory in a common layout.
-- **The programming record.** Programming should record the board's label and
-  hardware release beside the image hash. How the release is known (from the
-  label, an operator's entry, or the board database) and where the record
-  lives need more thought.
-- **Existing boards.** Whether boards already fabricated get a retroactive
-  `r1`, with orders reconstructed from their committed packages and review
-  tags.
+- **What is public.** The fabs' order pages also carry prices, invoices and
+  shipping addresses. Proposed: the raw downloads go to the private `data/`
+  repository, as fetched; the order database in `hardware` holds only the
+  fields listed above, and a release attaches an order's gerbers, BOM and CPL,
+  which derive from the public design.
+- **Retroactive releases.** Proposed: the order history decides them. Each
+  design's distinct orders, in date order, become `r1`, `r2` and so on, tagged
+  at the commit whose plotted files match what the fab received. Where none
+  matches, the tag goes at the last commit before the order, marked as
+  approximate.
+
+## Plan
+
+Each item is a separate piece of work, in this order:
+
+1. **The order database.** Settle its fields (above), its file and format in
+   `hardware`, and the layout of the raw downloads in `data/orders/<fab>/`.
+   Add a check that each entry names a known design and that its thickness
+   agrees with `boards.json`.
+2. **CircuitHub's history**, through its MCP server, which has to be connected
+   to Claude Code first. Its orders carry no gerbers: record the spec, the
+   quantities and the KiCad files CircuitHub was given.
+3. **JLCPCB's and PCBWay's history**, through Claude in Chrome, signed in to
+   each account. For each order: the details page, and the gerber, BOM and CPL
+   downloads, into `data/orders/<fab>/<order>/`. A script then turns each
+   order's downloads into a database entry, and reads the board text from the
+   silkscreen gerber.
+4. **Match orders to releases.** For each order, find the design and the
+   commit its files came from, then propose each design's retroactive
+   releases. The user confirms them before any `hw/` tag is made.
+5. **The programming record** (software): `hardware.json` names the supported
+   releases and the assumed one; the build sets `TAG_IDENTITY_BOARD_REVISION`;
+   `flash_release.py` records it; the board-file check runs against each
+   release's frozen contract.
+6. **Release tags and CI**: the blocking checks (still open, above), the
+   release assets, and a skill that makes a release and records an order.

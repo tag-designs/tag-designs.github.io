@@ -113,6 +113,7 @@ owns the detail:
 | `runtime-tables` | `software` | Regenerate the run-time tables |
 | `txt-log` | `software` | Convert an old `.txt` log to SQLite and open it in Tag View |
 | `power-measure` | `software` | Measure current with the Joulescope |
+| `logic-analyzer` | `software` | Capture and decode a prototype's buses with the Saleae |
 | `debug-tag` | `software` | Debug, capture and decode a tag on the bench |
 | `activity-stand` | `software` | Run and score activity test stand trials |
 | `firmware-release` | `software` | Tag, qualify and program released firmware onto field tags |
