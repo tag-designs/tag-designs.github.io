@@ -1,3 +1,10 @@
+---
+description: >-
+  How the project is licensed: MIT for its own code, GPL-3.0 for firmware
+  images that include ChibiOS, CERN-OHL-P for the hardware designs, and
+  where to get the source.
+---
+
 # Licenses
 
 The project's own code, host software and firmware alike, is licensed under the

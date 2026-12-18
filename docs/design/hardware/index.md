@@ -1,3 +1,10 @@
+---
+description: >-
+  Where the board designs, fabrication and assembly procedures and
+  mechanical designs are documented, and the tools used to make them: KiCad,
+  KiBot and OpenSCAD.
+---
+
 # Building Hardware
 
 The `hardware` repository publishes its own documentation site, which carries

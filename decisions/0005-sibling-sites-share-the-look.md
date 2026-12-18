@@ -1,7 +1,7 @@
 ---
 type: decision
 status: accepted
-summary: The hardware, user guide and developer sites use the project site's logo, colours and tabs, are named "Tag Designs: ...", and have a first Project Home tab; the user guide's logo stays local because it is also the tools' installed help.
+summary: The hardware, user guide and developer sites use the project site's logo, colours, tabs and Tag Designs names, and have a first Project Home tab; the user guide's logo stays local because it is also the tools' installed help.
 ---
 
 # 0005. The sibling sites share the look and lead back

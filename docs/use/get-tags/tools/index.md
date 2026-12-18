@@ -1,3 +1,10 @@
+---
+description: >-
+  The earlier list of tools and supplies for preparing tags for flight,
+  assembling tags, and assembling bases and chargers, kept until Building
+  Tags is complete.
+---
+
 # Tools
 
 # Tools and Supplies 

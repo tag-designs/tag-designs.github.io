@@ -1,0 +1,36 @@
+{
+  "index": "docs-index.md",
+  "index_title": "Project Site Document Index",
+  "index_summary": "Every document in the project site repository, with its one-line summary, grouped by where it lives. Generated; do not edit.",
+  "index_intro": [
+    "Every document in this repository: the published pages under `docs/`, and",
+    "the files that are not published (decisions, the worklist, the READMEs).",
+    "The whole project is mapped in [hub/AGENTS.md](hub/AGENTS.md); the other",
+    "repositories have their own indexes, `software/docs/index.md` and",
+    "`hardware/docs-index.md`.",
+    "",
+    "Regenerate with `../software/docs/tools/docs.py --root . index`; CI checks",
+    "that it is current. A published page's summary is its `description`.",
+    "A type or status in italics follows any entry that is not a current README,",
+    "design document or page."
+  ],
+  "exclude_prefixes": [".software/", "site/", "attachments/", "bibliography/", "tex-images/", "tikz/"],
+  "exclude_names": ["AGENTS.md", "CLAUDE.md"],
+  "link_only_names": ["AGENTS.md"],
+  "extra_types": {"page": "A page of the published site"},
+  "defaults": [["docs/", {"type": "page", "status": "current"}]],
+  "groups": [
+    ["Repository", "README.md"],
+    ["Repository", "TODO.md"],
+    ["Decisions", "decisions/"],
+    ["Published pages", "docs/"]
+  ],
+  "section_titles": {
+    "learn": "Learn", "use": "Use", "design": "Design", "about": "About",
+    "tags": "Tag families", "experimental": "Experimental tags",
+    "how-tags-are-used": "How Tags Are Used", "background": "Background",
+    "get-tags": "Get Tags", "field": "Field", "software": "Software",
+    "architecture": "Architecture", "custom-tag": "Custom Tag",
+    "repositories": "Repositories", "hardware": "Hardware", "license": "License"
+  }
+}

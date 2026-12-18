@@ -1,3 +1,10 @@
+---
+description: >-
+  A step-by-step photo guide to tying, sizing, marking and sealing an
+  elastic leg-loop harness for a tag, with a formula for harness size from
+  body mass.
+---
+
 # Building Loop Harnesses
 
 A guide to building leg-loop harnesses for activity loggers.

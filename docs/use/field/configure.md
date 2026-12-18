@@ -1,3 +1,10 @@
+---
+description: >-
+  How to configure a charged tag in Tag Monitor: check it, set its clock,
+  write the study's schedule and the settings for its tag type, and start
+  it.
+---
+
 # Configure
 
 Configuring checks a charged tag, sets its clock, writes the study's schedule

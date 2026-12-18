@@ -58,11 +58,24 @@ sites. Each fact has one home; everything else links to it.
 
 ## Finding a document
 
-- `software/docs/index.md` lists every developer document with a one-line
-  summary. It is generated from front matter by `software/docs/tools/docs.py`.
-- The sites' `mkdocs.yml` files hold each site's full navigation:
-  `tag-designs.github.io/mkdocs.yml`, `hardware/docs/mkdocs.yml`,
-  `software/host/docs/mkdocs.yml` and `software/docs/developer/mkdocs.yml`.
+Every document in each repository is listed, with a one-line summary, in that
+repository's generated index; CI checks that each is current:
+
+- `software/docs/index.md` (developer documents; the user guide's pages are in
+  `software/host/docs/mkdocs.yml`)
+- `hardware/docs-index.md`
+- `tag-designs.github.io/docs-index.md`
+
+To search all three at once, list them together, one document a line (path,
+type, status, title, summary, tab-separated):
+
+```sh
+software/docs/tools/docs.py catalogue software hardware tag-designs.github.io
+```
+
+The front matter that feeds the indexes is described in
+`software/docs/documentation-guide.md`; the other two repositories configure
+the same tool with a `docs-config.json`.
 
 ## Tools and checks
 
@@ -77,7 +90,9 @@ sites. Each fact has one home; everything else links to it.
 
 Skills: the `kicad-happy` suite (`kicad`, `emc`, `spice`, `datasheets`, `bom`
 and the distributor and fab skills) is installed for the user, and is what
-hardware reviews use. There are no project skills yet.
+hardware reviews use. `hardware/.agents/skills/kicad/` is an older committed
+copy of its `kicad` skill; the installed one is newer. There are no project
+skills yet.
 
 ## Working across repositories
 

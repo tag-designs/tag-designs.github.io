@@ -1,3 +1,9 @@
+---
+description: >-
+  How to cover a configured tag's contacts with Kapton tape using a wooden
+  stick, and how to fit a leg-loop harness sized to the bird.
+---
+
 # Insulate and Harness
 
 ## Insulate the contacts

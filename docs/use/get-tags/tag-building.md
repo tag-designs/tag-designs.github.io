@@ -1,4 +1,8 @@
 ---
+description: >-
+  A work-in-progress procedure for building tags from fabricated boards:
+  preparing and labelling the PCB, coating, batteries, final assembly and
+  testing, with the tools and supplies for each step.
 render_macros: true
 ---
 

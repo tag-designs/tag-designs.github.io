@@ -23,9 +23,6 @@ Delete an item when it is done.
 
 The plan in [decision 0010](decisions/0010-three-repositories-site-is-the-hub.md), after the hub:
 
-- **A catalogue of documents across the three repositories.** Generalize
-  `software/docs/tools/docs.py` so the same front matter, index and check
-  cover `hardware/docs/` and this site, and generate one combined list.
 - **Board facts as data.** Hardware generates a `boards.json` from KiCad (board
   size, thickness, cell, render paths) and checks it with the renders; the
   family pages and hardware pages read it instead of hand-copied sizes.
@@ -36,6 +33,8 @@ The plan in [decision 0010](decisions/0010-three-repositories-site-is-the-hub.md
 - **A pin-map check.** Hardware commits each board revision's
   `stm32_pinmap.py` output; software checks its
   `embedded/boards/*/cfg/board-customizations.json` against it.
+- **The stale `kicad` skill copy** in `hardware/.agents/skills/kicad/`: update
+  it from the installed `kicad-happy` skill, or remove it.
 - **Project skills** for repeated workflows: build, check, publish and confirm
   the site; regenerate the run-time tables; convert and view an old `.txt`
   log; regenerate board figures.

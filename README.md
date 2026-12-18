@@ -1,3 +1,9 @@
+---
+type: readme
+status: current
+summary: How to build, check and publish the project site, its layout, and the table saying which of the three sites each kind of page belongs on.
+---
+
 # Tag Designs Documentation
 
 The documentation site for the tag designs project, published to GitHub Pages

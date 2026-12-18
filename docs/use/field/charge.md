@@ -1,3 +1,10 @@
+---
+description: >-
+  How to charge tags two days before use: coin-cell tags on the
+  Multicharger, what its Go and No Go lights mean, and IMUTag on the
+  tagbase-lipo base.
+---
+
 # Charge
 
 Charge tags **two days before you need them**. A coin cell reaches its charge

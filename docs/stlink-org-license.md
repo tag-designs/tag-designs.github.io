@@ -1,3 +1,9 @@
+---
+description: >-
+  The full text of the BSD 3-Clause License under which the stlink-org
+  project's open source ST-LINK tools are distributed.
+---
+
 BSD 3-Clause License
 
 Copyright (c) 2020, stlink-org

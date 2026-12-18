@@ -1,3 +1,10 @@
+---
+description: >-
+  What to do when a tag comes back: remove the harness and tape, download
+  its log with Tag Monitor, and erase and recharge it for the next
+  deployment.
+---
+
 # Recover and Download
 
 When a tag comes back, its data is on the tag and nowhere else. Download it

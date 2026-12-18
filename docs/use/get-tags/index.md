@@ -1,3 +1,10 @@
+---
+description: >-
+  How a bare fabricated board becomes a finished tag: the building
+  procedure, calibration for tags with a magnetometer, and the legacy tools
+  and supplies list.
+---
+
 # Get Tags
 
 A tag starts as a bare board from a fabrication house. Building a finished tag

@@ -1,3 +1,10 @@
+---
+description: >-
+  Why IMUTag and CompassTag need a one-time magnetometer calibration, and
+  how to do it with Tag Calibrator, step by step, before a tag's first
+  deployment.
+---
+
 # Calibration
 
 Tags with a magnetometer, **IMUTag** and **CompassTag**, are calibrated once

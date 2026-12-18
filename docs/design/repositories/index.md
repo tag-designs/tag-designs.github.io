@@ -1,3 +1,10 @@
+---
+description: >-
+  The three repositories in the tag-designs organization, what each holds,
+  and which you need to use tags, build firmware, fabricate boards or
+  assemble tags.
+---
+
 # Repositories and Builds
 
 A complete tag system is built from three repositories in the

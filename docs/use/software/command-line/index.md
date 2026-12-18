@@ -1,3 +1,9 @@
+---
+description: >-
+  The command-line tools that share Tag Monitor's library, from tag-info and
+  tag-dwnld to tag-flash and dataprocessing, and what each one does.
+---
+
 # Command-Line Tools
 
 The same library that Tag Monitor is built on also backs a set of command-line

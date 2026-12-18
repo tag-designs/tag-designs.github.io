@@ -1,3 +1,9 @@
+---
+description: >-
+  How to open a downloaded SQLite log in Tag View, check what it holds and
+  plot its data, with pointers to the log format for further analysis.
+---
+
 # Visualize
 
 A downloaded log is inspected with **Tag View**, a desktop application that
