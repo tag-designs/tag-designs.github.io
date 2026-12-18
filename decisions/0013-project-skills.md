@@ -36,7 +36,8 @@ follows a symlink for a skill's directory.
   - software: `board-bringup`, `runtime-tables`, `txt-log`, `power-measure`,
     `logic-analyzer`, `debug-tag`, `activity-stand`, `firmware-release`,
     `release-signing`;
-  - hardware: `board-design`, `design-review`, `board-figures`, `tag-case`.
+  - hardware: `board-design`, `design-review`, `board-figures`, `tag-case`,
+    `fab-orders`.
 - **A skill that spans repositories lives in the hub**, in
   `hub/skills/`: `publish` (push in dependency order and confirm CI and the
   published data) and `board-contract` (schematic to contract to checked

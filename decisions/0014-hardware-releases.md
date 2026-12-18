@@ -204,7 +204,9 @@ Each item is a separate piece of work, in this order:
    `hardware`, and the layout of the raw downloads in `data/orders/<fab>/`.
    Add a check that each entry names a known design, that its thickness
    agrees with `boards.json`, and that each substitution names a reference
-   in the release's BOM.
+   in the release's BOM. *Done:* `hardware/BoardDesigns/orders.toml` and
+   `kicad-helpers/check_orders.py`, which reads the thickness from the layout
+   itself, so it covers designs not in `boards.json`.
 2. **CircuitHub's history**, through its MCP server
    (`https://mcp.circuithub.com/mcp`), connected with read-only access:
    `list_orders`, `get_order`, `get_bom` and `get_quote_parts`. The server
@@ -212,6 +214,8 @@ Each item is a separate piece of work, in this order:
    release's KiCad sources rather than keeping files. It has no substitution
    tool either: substitutions come from comparing each BOM line's approved
    parts with the release's MPNs.
+   *Done:* its five tag orders (2020–2024: BitTagv7 and PresTag); a 2018
+   order of a patched BitTag is left out.
 3. **JLCPCB's and PCBWay's history**, through Claude in Chrome, signed in to
    each account. For each order: the details page, and the gerber, BOM and CPL
    downloads, into `data/orders/<fab>/<order>/`. A script then turns each
