@@ -32,3 +32,4 @@ text alone.
 | [0011](0011-board-facts-published-as-data.md) | Board facts are generated from the layouts and published as data |
 | [0012](0012-board-contracts.md) | Firmware board files are checked against a contract from the schematic |
 | [0013](0013-project-skills.md) | Repeated workflows are project skills that point to their procedures |
+| [0014](0014-hardware-releases.md) | Hardware releases and orders (proposed) |
