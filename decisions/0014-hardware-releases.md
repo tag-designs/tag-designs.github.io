@@ -190,11 +190,10 @@ each named release's frozen contract, published under `/hardware/data/`.
   repository, as fetched; the order database in `hardware` holds only the
   fields listed above, and a release attaches an order's gerbers, BOM and CPL,
   which derive from the public design.
-- **Retroactive releases.** Proposed: the order history decides them. Each
-  design's distinct orders, in date order, become `r1`, `r2` and so on, tagged
-  at the commit whose plotted files match what the fab received. Where none
-  matches, the tag goes at the last commit before the order, marked as
-  approximate.
+- **Retroactive releases.** Settled by plan item 4, below: the order history
+  decides them, and each order says how its source commit is known
+  (`evidence`) and why it may be wrong (`uncertain`). Tagging them waits for
+  the user's look over them.
 
 ## Plan
 
@@ -241,9 +240,43 @@ Each item is a separate piece of work, in this order:
 4. **Match orders to releases.** For each order, find the design and the
    commit its files came from, then propose each design's retroactive
    releases. The user confirms them before any `hw/` tag is made.
+   *Done:* every order in `orders.toml` names its `release`, its `source`
+   commit, and its `evidence`:
+   - `committed`: the files sent are in the commit, byte for byte. Most
+     JLCPCB orders since 2026 are, because the fab plugin writes its package
+     into the design directory and it was committed with the design.
+   - `plotted`: the drill holes of the gerbers sent match the commit's layout
+     (vias and drilled pads, after aligning), and it is the last such commit
+     before the gerbers' plot date (`TF.CreationDate`). The gerbers were made
+     outside the repository (KiBot), so the date is what places them.
+   - `holes`: the holes match, but only commits after the plot date do, so
+     copper or silkscreen may differ.
+   - `assumed`: nothing to compare. CircuitHub keeps no files, so its orders
+     are placed by the date of their CircuitHub import; the 2020 orders
+     predate the repository.
+   Consecutive orders of a design are one release when its schematic and
+   layout did not change between them. Fourteen orders carry an `uncertain`
+   note, among them tagbase-v8 r1, whose layout changed after its package was
+   plotted and before both were committed. The 2021 MultiCharger order was
+   plotted from NanoTag-paper (github.iu.edu) `fd9fde0`, whose layout matches
+   the hardware repository's first commit. `kicad-helpers/match_orders.py`
+   did the hole matching; `hw_release.py verify` repeats the comparison
+   against each release.
+   **From now on** an order is of a tagged release whose commit holds the
+   package sent: plot, commit the design and package together, run
+   `hw_release.py new`, tag, upload the committed package, record the order
+   with `evidence = "committed"`, and `verify` it once the fab's files are
+   saved (the `fab-orders` skill's "Release before you order").
+   `check_orders.py` checks that a release's orders share one source, that
+   two releases do not, that the source is a commit, and that a tag, once
+   made, points at it.
 5. **The programming record** (software): `hardware.json` names the supported
    releases and the assumed one; the build sets `TAG_IDENTITY_BOARD_REVISION`;
    `flash_release.py` records it; the board-file check runs against each
    release's frozen contract.
 6. **Release tags and CI**: the blocking checks (still open, above), the
    release assets, and a skill that makes a release and records an order.
+   *Started:* `hw_release.py` makes and checks the tags, and the
+   `fab-orders` skill's release steps use it; still to do are the blocking
+   checks, GitHub releases with their assets, and the release on the
+   silkscreen, so that the board text names it.
