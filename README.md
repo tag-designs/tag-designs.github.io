@@ -77,9 +77,14 @@ Rules that keep it that way:
   field and menu.
 - **A page that moves leaves a redirect**, here in `mkdocs.yml`, because the
   other two sites link to this one.
-- **The other sites share a "Tag Designs" nav group** linking back here and to
-  each other. Keep it the same in `hardware/docs/mkdocs.yml`,
-  `software/host/docs/mkdocs.yml` and `software/docs/developer/mkdocs.yml`.
+- **The other sites look like this one and lead back to it.** They use this
+  site's logo and colours, tabs across the top, names of the form
+  "Tag Designs: …", and a first tab, **Project Home**, that comes here. On
+  the hardware and developer sites the logo comes here too; the software user
+  guide's logo stays on its own home, because it is also the help installed
+  with the desktop tools and has to work as a standalone manual. Keep them the
+  same in `hardware/docs/mkdocs.yml`, `software/host/docs/mkdocs.yml` and
+  `software/docs/developer/mkdocs.yml`.
 
 ## Publishing
 
