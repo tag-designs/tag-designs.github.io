@@ -94,8 +94,31 @@ the same tool with a `docs-config.json`.
 Skills: the `kicad-happy` suite (`kicad`, `emc`, `spice`, `datasheets`, `bom`
 and the distributor and fab skills) is installed for the user, and is what
 hardware reviews use. `hardware/.agents/skills/kicad/` is an older committed
-copy of its `kicad` skill; the installed one is newer. There are no project
-skills yet.
+copy of its `kicad` skill; the installed one is newer.
+
+Project skills (`tag-designs.github.io/decisions/0013-project-skills.md`) are
+in each repository's `.claude/skills/`, and each points to the procedure that
+owns the detail:
+
+| Skill | Repository | Does |
+| --- | --- | --- |
+| `publish` | hub, linked into all three | Push in dependency order; confirm CI and the published data |
+| `board-contract` | hub, linked into all three | Schematic to contract to checked firmware board file |
+| `site-check` | `tag-designs.github.io` | Build the site strictly and check its links |
+| `board-design` | `hardware` | Design or revise a board, from starting point to everything that reads it |
+| `design-review` | `hardware` | Review a board with kicad-happy and the house helpers, in the house format |
+| `board-figures` | `hardware` | Renders, schematic PDFs, board facts, and their guards |
+| `tag-case` | `hardware` | Make and check a tag's printed base and lid |
+| `board-bringup` | `software` | A new board's firmware directory and target, checked against its contract |
+| `runtime-tables` | `software` | Regenerate the run-time tables |
+| `txt-log` | `software` | Convert an old `.txt` log to SQLite and open it in Tag View |
+| `power-measure` | `software` | Measure current with the Joulescope |
+| `debug-tag` | `software` | Debug, capture and decode a tag on the bench |
+| `activity-stand` | `software` | Run and score activity test stand trials |
+| `firmware-release` | `software` | Tag, qualify and program released firmware onto field tags |
+
+The hub skills reach the sibling repositories through links that
+`hub/link-workspace.sh` makes. Run it again after adding one.
 
 ## Working across repositories
 

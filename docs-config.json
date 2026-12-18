@@ -15,8 +15,8 @@
     "design document or page."
   ],
   "exclude_prefixes": [".software/", "site/", "attachments/", "bibliography/", "tex-images/", "tikz/"],
-  "exclude_names": ["AGENTS.md", "CLAUDE.md"],
-  "link_only_names": ["AGENTS.md"],
+  "exclude_names": ["AGENTS.md", "CLAUDE.md", "SKILL.md"],
+  "link_only_names": ["AGENTS.md", "SKILL.md"],
   "extra_types": {"page": "A page of the published site"},
   "defaults": [["docs/", {"type": "page", "status": "current"}]],
   "groups": [

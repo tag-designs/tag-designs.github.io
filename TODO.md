@@ -31,6 +31,10 @@ The plan in [decision 0010](decisions/0010-three-repositories-site-is-the-hub.md
   contract that spans two schematics or none.
 - **The stale `kicad` skill copy** in `hardware/.agents/skills/kicad/`: update
   it from the installed `kicad-happy` skill, or remove it.
-- **Project skills** for repeated workflows: build, check, publish and confirm
-  the site; regenerate the run-time tables; convert and view an old `.txt`
-  log; regenerate board figures.
+- **A logic analyzer skill** ([decision 0013](decisions/0013-project-skills.md)):
+  there is no procedure for capturing with the Saleae yet, only the hardware
+  site's instruments page. Write the procedure in `software/docs/bench/`, then
+  a skill that points to it.
+- **`software/docs/bench/debugging-a-tag.md` names an `embedded-debugger` MCP
+  server and skill** that are no longer installed. Reinstall them or update the
+  page.
