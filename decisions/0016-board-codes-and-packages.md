@@ -122,10 +122,14 @@ is 2020.
   each numbers its own releases.
 - **Codes are unique and never reused**, even after a design is retired.
 - **The registry is `hardware/BoardDesigns/boards.toml`**, which already
-  holds what a layout cannot say: a `code` per design. It gains entries for
-  the designs it does not yet list (bases, chargers, prototypes). A check
-  fails when two designs share a code, when a code breaks the form, or when a
-  design's silkscreen does not carry it.
+  holds what a layout cannot say: its `[codes]` table gives each design
+  directory its code, and `[retired_codes]` keeps those of designs that are
+  gone, so that none is reused. A table of its own, because its
+  `[boards.*]` entries are the documented tag boards published in
+  `boards.json`. `kicad-helpers/check_codes.py` fails when a code breaks the
+  form, when two designs share one, when a key is not a design, when an
+  ordered design has none, or when a design's `BOARD_CODE` disagrees; that
+  the silkscreen carries it is checked at release.
 - **On the board:** the silkscreen text is `${BOARD_CODE}${RELEASE_NUM}`. The
   design's `.kicad_pro` defines `BOARD_CODE` (the check compares it with the
   registry) and `RELEASE_NUM = "?"`, so the editor and any plot made outside
@@ -302,10 +306,10 @@ with a pinned KiCad and compare it with the release's asset, ignoring plot
 dates: that catches a KiCad upgrade that changes the output. It is a check,
 not the source of the files.
 
-## Draft codes
+## Codes
 
-For the user to edit. Designs not listed (retired, templates) get a code
-only if they are released again.
+Accepted as drafted (2026-12-18); `boards.toml` holds them. Designs not
+listed (retired, templates) get a code only if they are released again.
 
 | Group | Design | Code |
 | --- | --- | --- |
@@ -395,7 +399,9 @@ r2, printed `UT2`.
 Each a separate piece of work:
 
 1. **Codes:** settle the codes with the user; `code` in `boards.toml`, with
-   entries for the designs it lacks; the check.
+   entries for the designs it lacks; the check. *Done:* the draft codes,
+   accepted as drafted, in `boards.toml`'s `[codes]`, with `check_codes.py`
+   in CI.
 2. **Fab profiles and the packager:** `fab-profiles.toml`, the shared JLCPCB
    rotation table, the tag ruleset, and `hw_release.py release` and
    `package` (with `--draft` and package numbers). Its test: rebuild every design that has a
