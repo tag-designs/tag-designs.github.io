@@ -26,17 +26,9 @@ Delete an item when it is done.
 The plan in [decision 0010](decisions/0010-three-repositories-site-is-the-hub.md), after the hub:
 
 - **Board contracts still to map** ([decision 0012](decisions/0012-board-contracts.md)):
-  `tag-breakout-base-l432-u375-1v8` (which breakout base it describes is
-  open); the daughter-card boards `IMUTagNandv1`, `IMUTagU375` and
-  `Stop1Test`, whose processor is on the base, and `tag-base-c071-v1` on a
-  Nucleo, need a contract that spans two schematics or none.
-- **Board file warnings the check reports**, leftovers from earlier
-  revisions, each a small firmware change with regenerated board files:
-  `BitTagv6` configures PA0 (`WKUP1`) and PA8 (`clockout`), unconnected on
-  BitTagv7; `PresTagv3` configures PA0 and PA2 (`INT2`, `INT1`), unconnected
-  on PresTag-v6; `IMUTagNandv2` drives PA8 (`FLASH_PWR`), unconnected since
-  imutag-smps lost its flash load switch; `tag-breakout-base-l432-v1` has
-  `TAG_MIRROR` on PB0 where the board routes it to PB1 (`PWR_IN_MIRROR`).
+  the daughter-card boards `IMUTagNandv1`, `IMUTagU375` and `Stop1Test`,
+  whose processor is on the base, and `tag-base-c071-v1` on a Nucleo, need a
+  contract that spans two schematics or none.
 - **The stale `kicad` skill copy** in `hardware/.agents/skills/kicad/`: update
   it from the installed `kicad-happy` skill, or remove it.
 - **Project skills** for repeated workflows: build, check, publish and confirm
