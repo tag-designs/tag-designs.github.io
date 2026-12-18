@@ -226,6 +226,14 @@ Each item is a separate piece of work, in this order:
    fab, where its order history and downloads are, what each download
    contains, and how an order becomes a database entry. The skill is what
    records a new order afterwards.
+   *JLCPCB done:* all 32 board orders (2020–2026) saved in
+   `data/orders/jlcpcb/<batch>/`, and 27 entries in `orders.toml`, drafted
+   by `kicad-helpers/jlcpcb_order.py`. Board text is read from silkscreen
+   pictures (`gerber_silk.py`): KiCad plots text as strokes. An order's
+   `fab_order` is its PCB item, since one batch can hold several boards, and
+   `assembled_quantity` records the boards JLCPCB assembled when it made more.
+   Boards whose layouts no longer exist, and bench equipment, get no entry.
+   PCBWay remains.
 4. **Match orders to releases.** For each order, find the design and the
    commit its files came from, then propose each design's retroactive
    releases. The user confirms them before any `hw/` tag is made.
