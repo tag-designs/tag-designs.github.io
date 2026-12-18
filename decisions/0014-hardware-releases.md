@@ -233,7 +233,11 @@ Each item is a separate piece of work, in this order:
    `fab_order` is its PCB item, since one batch can hold several boards, and
    `assembled_quantity` records the boards JLCPCB assembled when it made more.
    Boards whose layouts no longer exist, and bench equipment, get no entry.
-   PCBWay remains.
+   *PCBWay done:* its 9 board orders (2021–2026) saved in
+   `data/orders/pcbway/<order>/`, with 9 entries drafted by
+   `pcbway_order.py`. PCBWay assembled every one, usually fewer boards
+   than it made; it keeps every file, and shows the mask and silkscreen
+   colours only in each board's gerber view.
 4. **Match orders to releases.** For each order, find the design and the
    commit its files came from, then propose each design's retroactive
    releases. The user confirms them before any `hw/` tag is made.
