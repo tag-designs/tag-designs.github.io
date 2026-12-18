@@ -34,3 +34,4 @@ text alone.
 | [0013](0013-project-skills.md) | Repeated workflows are project skills that point to their procedures |
 | [0014](0014-hardware-releases.md) | Hardware releases and orders (proposed) |
 | [0015](0015-case-release-codes.md) | Case release codes and STEP files (proposed) |
+| [0016](0016-board-codes-and-packages.md) | Board codes, and fab packages made from the release (proposed) |
