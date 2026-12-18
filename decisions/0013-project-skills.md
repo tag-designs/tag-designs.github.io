@@ -34,7 +34,7 @@ follows a symlink for a skill's directory.
   repository's committed `.claude/skills/`:
   - site: `site-check`;
   - software: `board-bringup`, `runtime-tables`, `txt-log`, `power-measure`,
-    `debug-tag`, `activity-stand`, `firmware-release`;
+    `debug-tag`, `activity-stand`, `firmware-release`, `release-signing`;
   - hardware: `board-design`, `design-review`, `board-figures`, `tag-case`.
 - **A skill that spans repositories lives in the hub**, in
   `hub/skills/`: `publish` (push in dependency order and confirm CI and the

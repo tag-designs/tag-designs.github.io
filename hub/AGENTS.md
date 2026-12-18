@@ -116,6 +116,7 @@ owns the detail:
 | `debug-tag` | `software` | Debug, capture and decode a tag on the bench |
 | `activity-stand` | `software` | Run and score activity test stand trials |
 | `firmware-release` | `software` | Tag, qualify and program released firmware onto field tags |
+| `release-signing` | `software` | Sign and notarize a host tools release |
 
 The hub skills reach the sibling repositories through links that
 `hub/link-workspace.sh` makes. Run it again after adding one.
