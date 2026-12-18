@@ -32,9 +32,8 @@ python3 check_links.py <site-dir>
 
 Both must pass before a commit: `--strict` fails on a bad internal link or a
 page missing from `nav`, and `check_links.py` resolves every relative reference
-in the built site, including the raw-HTML ones MkDocs does not check. Set
-`ENDURANCE_TABLES` to a local `endurance-tables.json` to build against
-unpublished run-time tables.
+in the built site, including the raw-HTML ones MkDocs does not check. The
+build reads the published run-time tables and board facts over the network.
 
 ## Rules
 
@@ -43,8 +42,10 @@ unpublished run-time tables.
 - **A page that moves leaves a redirect** in `mkdocs.yml`; the other sites
   link here.
 - **Figures come from their source.** Run-time tables come only through
-  `endurance_table()`. Board renders are linked from the hardware site, not
-  copied. Any other figure quoted on a page says where it comes from.
+  `endurance_table()`; board sizes and renders only through `board()` and
+  `board_figure()`, which read the hardware site's `boards.json`. Set
+  `ENDURANCE_TABLES` or `BOARDS_JSON` to a local file to build against
+  unpublished data. Any other figure quoted on a page says where it comes from.
 - **Raw HTML paths resolve against the served URL** (`use_directory_urls` is
   on), not the source file. `check_links.py` catches the ones that break.
 - **Credit photographs and data** under the figure, as the existing pages do.

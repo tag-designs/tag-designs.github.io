@@ -8,10 +8,7 @@ description: >-
 
 # IMUTag
 
-<figure class="float-right" style="width: 150px;" markdown>
-![IMUTag board, top side, rendered from its layout](https://tag-designs.github.io/hardware/images/boards/imutag-smps-top.png)
-<figcaption>imutag-smps, 21.5&nbsp;×&nbsp;11.5&nbsp;mm. <a href="https://tag-designs.github.io/hardware/tags/imutag.html">Board design</a></figcaption>
-</figure>
+{{ board_figure("imutag-smps", "IMUTag board, top side, rendered from its layout") }}
 
 IMUTag records **how a bird moves**. It stores acceleration, rotation rate,
 magnetic field, barometric pressure and temperature fast enough to resolve
@@ -19,7 +16,7 @@ individual wingbeats, which makes it the family for questions about flight
 itself (takeoff, flapping, gliding, landing) rather than activity over a
 season.
 
-The board is 21.5 × 11.5 mm and 0.4 mm thick, the largest in the project, and
+The board is {{ board("imutag-smps").size }} and {{ board("imutag-smps").thickness }} thick, the largest in the project, and
 runs from a 12 mAh rechargeable LiPo cell rather than a coin cell.
 
 Like every tag here it is archival: no radio and no position fix, and the

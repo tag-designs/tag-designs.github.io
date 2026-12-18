@@ -7,10 +7,7 @@ description: >-
 
 # UIUC Tag
 
-<figure class="float-right" style="width: 150px;" markdown>
-![UIUC Tag board, top side, rendered from its layout](https://tag-designs.github.io/hardware/images/boards/UIUCTag-top.png)
-<figcaption>UIUCTag, 19&nbsp;×&nbsp;10&nbsp;mm. <a href="https://tag-designs.github.io/hardware/tags/uiuctag.html">Board design</a></figcaption>
-</figure>
+{{ board_figure("UIUCTag", "UIUC Tag board, top side, rendered from its layout") }}
 
 The UIUC Tag records **when a bird was active and how high it was**, on one
 board. It combines a BitTag's activity accelerometer with a pressure sensor
@@ -18,7 +15,7 @@ about ten times quieter than PresTag's, and logs both once a minute. An active
 period can then be read alongside the altitude profile that went with it,
 rather than inferred from it.
 
-The board is 19 × 10 mm and 0.4 mm thick, slightly larger than BitTag's, and
+The board is {{ board("UIUCTag").size }} and {{ board("UIUCTag").thickness }} thick, slightly larger than BitTag's, and
 runs from the same rechargeable coin cells.
 
 ## Sensors, memory and clock

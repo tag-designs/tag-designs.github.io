@@ -15,7 +15,9 @@ Delete an item when it is done.
 - **A Tag Monitor screenshot for the Download step** on How Tags Are Used,
   beside the recovery photo ([decision 0009](decisions/0009-how-tags-are-used-overview-first.md)).
 - **Weights for PresTag, UIUC Tag and IMUTag** on their family pages. Only
-  BitTag's (about 0.64 g without harness) is recorded anywhere.
+  BitTag's (about 0.64 g without harness) is recorded anywhere. Record a
+  measured weight as `mass_g` and `mass_note` in `hardware/BoardDesigns/boards.toml`
+  and render it with `board()`, as the sizes are.
 - **Material for MkDocs reaches end of life on 2027-05-05.** Trial Zensical
   alongside MkDocs in CI before then.
 
@@ -23,9 +25,6 @@ Delete an item when it is done.
 
 The plan in [decision 0010](decisions/0010-three-repositories-site-is-the-hub.md), after the hub:
 
-- **Board facts as data.** Hardware generates a `boards.json` from KiCad (board
-  size, thickness, cell, render paths) and checks it with the renders; the
-  family pages and hardware pages read it instead of hand-copied sizes.
 - **Run-time figures on the hardware pages** read the published
   `endurance-tables.json` instead of copied figures.
 - **A datasheet index** in hardware (part, file, boards that use it), linked

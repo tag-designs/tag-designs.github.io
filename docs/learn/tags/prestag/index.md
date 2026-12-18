@@ -8,17 +8,14 @@ description: >-
 
 # PresTag
 
-<figure class="float-right" style="width: 150px;" markdown>
-![PresTag board, top side, rendered from its layout](https://tag-designs.github.io/hardware/images/boards/PresTag-v6-top.png)
-<figcaption>PresTag-v6, 17&nbsp;×&nbsp;9&nbsp;mm. <a href="https://tag-designs.github.io/hardware/tags/prestag.html">Board design</a></figcaption>
-</figure>
+{{ board_figure("PresTag-v6", "PresTag board, top side, rendered from its layout") }}
 
 PresTag records **how high a bird is**. It samples barometric pressure and
 temperature at a fixed period and stores them in its own memory. Pressure
 converts to altitude, so a PresTag record is an altitude profile: how high
 the bird flew, and when it climbed and descended.
 
-The board is 17 × 9 mm and 0.4 mm thick, the same footprint as BitTag's, and
+The board is {{ board("PresTag-v6").size }} and {{ board("PresTag-v6").thickness }} thick, the same footprint as BitTag's, and
 runs from the same rechargeable coin cells: 5.5 mAh (230 mg) or 11 mAh
 (450 mg).
 

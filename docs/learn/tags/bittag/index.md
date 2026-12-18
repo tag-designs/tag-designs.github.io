@@ -8,10 +8,7 @@ description: >-
 
 # BitTag
 
-<figure class="float-right" style="width: 150px;" markdown>
-![BitTag board, top side, rendered from its layout](https://tag-designs.github.io/hardware/images/boards/BitTagv7-top.png)
-<figcaption>BitTagv7, 17&nbsp;×&nbsp;9&nbsp;mm. <a href="https://tag-designs.github.io/hardware/tags/bittag.html">Board design</a></figcaption>
-</figure>
+{{ board_figure("BitTagv7", "BitTag board, top side, rendered from its layout") }}
 
 BitTag records **when a bird is active**. Each second it decides whether the
 bird moved, and it stores those decisions, either one bit per second or
@@ -22,7 +19,7 @@ with captive and free-living birds to study circadian rhythms, activity
 around migration and egg laying, and when migrating birds fly.
 
 It is the simplest and longest-lived tag in the project. The board is
-17 × 9 mm and 0.6 mm thick, and the whole tag weighs about 0.64 g without its
+{{ board("BitTagv7").size }} and {{ board("BitTagv7").thickness }} thick, and the whole tag weighs about 0.64 g without its
 harness. It runs from a rechargeable coin cell of 5.5 mAh (230 mg) or 11 mAh
 (450 mg).
 

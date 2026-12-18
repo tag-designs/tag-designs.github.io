@@ -1,5 +1,5 @@
 """mkdocs-macros module: renders the tag-building tools and supplies tables,
-and the tag families' run-time tables.
+the tag families' run-time tables, and the board facts on the family pages.
 
 docs/use/get-tags/materials.yaml is the single source for every tool
 and supply. Each item is one entry, so a supplier or part number is fixed in
@@ -12,6 +12,11 @@ data/endurance-tables.json; the same tables appear in its Tag Monitor guide.
 Set ENDURANCE_TABLES to a local path or another URL to build against an
 unpublished copy, for example the software checkout's
 host/docs/src/data/endurance-tables.json.
+
+Board facts (outline size, thickness, renders) come from the hardware repo,
+which generates them from each board's layout and publishes them with its site
+as data/boards.json. Set BOARDS_JSON to a local path, such as the hardware
+checkout's docs/src/data/boards.json, to build against an unpublished copy.
 
 Macros only run on pages that set `render_macros: true` in front matter.
 """
@@ -31,6 +36,10 @@ IMAGES = "tools/images"
 ENDURANCE_TABLES = os.environ.get(
     "ENDURANCE_TABLES",
     "https://tag-designs.github.io/software/user/data/endurance-tables.json",
+)
+BOARDS_JSON = os.environ.get(
+    "BOARDS_JSON",
+    "https://tag-designs.github.io/hardware/data/boards.json",
 )
 KINDS = ("tool", "supply")
 REQUIRED = ("item", "kind", "steps")
@@ -109,9 +118,7 @@ def _thumb(row):
     return f"[![{row['item']}]({src}){{ .materials-thumb loading=lazy }}]({src}){{ {_hover(row)} }}"
 
 
-@functools.cache
-def _endurance_tables():
-    source = ENDURANCE_TABLES
+def _read_json(source, variable):
     try:
         if source.startswith(("https://", "http://")):
             with urllib.request.urlopen(source, timeout=30) as response:
@@ -121,15 +128,66 @@ def _endurance_tables():
                 data = json.load(f)
     except (OSError, ValueError) as e:
         raise RuntimeError(
-            f"cannot read the run-time tables from {source}: {e}. "
-            "Set ENDURANCE_TABLES to a local copy to build without it."
+            f"cannot read {source}: {e}. Set {variable} to a local copy to build without it."
         ) from e
     if data.get("schema") != 1:
         raise RuntimeError(f"{source}: unknown schema {data.get('schema')!r}")
-    return data["tables"]
+    return data
+
+
+@functools.cache
+def _boards():
+    return _read_json(BOARDS_JSON, "BOARDS_JSON")
+
+
+def _mm(value):
+    return f"{value:g}"
+
+
+def _board(key):
+    data = _boards()
+    boards = data["boards"]
+    if key not in boards:
+        raise ValueError(f"no board {key!r} in {BOARDS_JSON}; there are {sorted(boards)}")
+    b = dict(boards[key])
+    w, h = b["outline_mm"]
+    b["size"] = f"{_mm(w)} × {_mm(h)} mm"
+    b["thickness"] = f"{_mm(b['thickness_mm'])} mm"
+    site = data["site"]
+    # The hardware site serves pages as .html (use_directory_urls is off).
+    b["page_url"] = site + b["page"].removesuffix(".md") + ".html"
+    b["render_top_url"] = site + b["render_top"] if b.get("render_top") else ""
+    return b
+
+
+@functools.cache
+def _endurance_tables():
+    return _read_json(ENDURANCE_TABLES, "ENDURANCE_TABLES")["tables"]
 
 
 def define_env(env):
+    @env.macro
+    def board(key):
+        """One board's facts from the hardware site's boards.json, with
+        .size ("17 × 9 mm"), .thickness ("0.6 mm"), .page_url and
+        .render_top_url ready to use."""
+        return _board(key)
+
+    @env.macro
+    def board_figure(key, alt):
+        """The board's top render, floated right, captioned with its name and
+        size and linked to its page on the hardware site."""
+        b = _board(key)
+        if not b["render_top_url"]:
+            raise ValueError(f"board {key!r} has no published top render")
+        size = b["size"].replace(" ", "&nbsp;")
+        return (
+            '<figure class="float-right" style="width: 150px;" markdown>\n'
+            f'![{alt}]({b["render_top_url"]})\n'
+            f'<figcaption>{b["name"]}, {size}. <a href="{b["page_url"]}">Board design</a></figcaption>\n'
+            "</figure>"
+        )
+
     @env.macro
     def endurance_table(target, drop=()):
         """A tag's run-time table, as in the software guide's Tag Monitor page,

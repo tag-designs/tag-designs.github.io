@@ -33,6 +33,12 @@ published, point `ENDURANCE_TABLES` at a local copy:
 ENDURANCE_TABLES=../software/host/docs/src/data/endurance-tables.json mkdocs serve
 ```
 
+Board sizes and renders on the family pages work the same way: `main.py`'s
+`board()` and `board_figure()` macros read the hardware site's published
+`data/boards.json`, which the hardware repo generates from each board's
+layout. `BOARDS_JSON` points a build at a local copy, such as
+`../hardware/docs/src/data/boards.json`.
+
 Through CMake, matching the rest of the project:
 
 ```sh

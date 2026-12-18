@@ -29,3 +29,4 @@ text alone.
 | [0008](0008-imutag-overview-stays-in-user-guide.md) | The IMUTag overview stays in the software user guide |
 | [0009](0009-how-tags-are-used-overview-first.md) | How Tags Are Used opens with an overview and follows one real tag |
 | [0010](0010-three-repositories-site-is-the-hub.md) | Keep three repositories; the project site repository is the hub |
+| [0011](0011-board-facts-published-as-data.md) | Board facts are generated from the layouts and published as data |
