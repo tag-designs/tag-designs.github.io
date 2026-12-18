@@ -408,7 +408,24 @@ Each a separate piece of work:
    committed plugin package (about a dozen) and the PCBWay package of
    imutag-smps r1, and compare layer by layer and part by part with what the
    fab was sent, each difference explained (as the mask bug and the hand
-   corrections above).
+   corrections above). *Done, but for the ruleset* (2026-12-18):
+   `fab_package.py` (with `selftest`), `fab-profiles.toml` (JLCPCB, PCBWay,
+   and CircuitHub as the stamped sources), `jlcpcb-rotations.toml`, and
+   `hw_release.py release`, `package` and `titles`; both run ERC and DRC on
+   the stamped copy and keep the reports. The test went further than
+   planned: every JLCPCB and PCBWay order was rebuilt and compared with the
+   files the fab was sent, from the fabs' downloads. Of the packages the
+   plugins made, PCBWay's for imutag-smps is the same in every file; the
+   JLCPCB ones differ in F.Mask only by the plugin's missing NPTH openings,
+   and in rotations where the plugin's table has since changed (SOT-23 was
+   180 until August 2026 and 270 in the December tables, an open question:
+   a change in the newer designs' SOT-23 footprints may explain it; ADXL362
+   and a slide DIP switch likewise), recorded in the table and checked at
+   the next order that uses each. The KiBot and older packages differ as different
+   KiCad versions and options would. Kept: kicad-cli rather than KiBot,
+   which would still need our rotation table, has no PCBWay BOM or
+   placement, and adds a version to what a package depends on; its KiCad 10
+   Docker image may suit item 6. The tag ruleset waits for the user.
 3. **The release documentation and the sites:** the title-block check; the
    PDF, renders, STEP, GLB and the case inputs (DXF, outline, geometry) in
    the packager; `boards.json` with each
@@ -419,5 +436,10 @@ Each a separate piece of work:
    silkscreen, title block and variables; the package, the GitHub release
    and the order recorded with `evidence = "released"`.
 5. **The `fab-orders` skill** rewritten for it: tag, package, upload the
-   package, record, verify by checksum.
+   package, record, verify by checksum. *Started:* its release steps use
+   `release` and `package`, and orders take `evidence = "released"` and
+   `package`; the plugins' output folders (`jlcpcb/`, `pcbway_production/`,
+   `production/`) are ignored, and the committed ones are to be removed
+   once nothing reads them: a release's packages live only as its GitHub
+   release's assets.
 6. **CI** rebuilding a pushed tag's package and comparing it.
