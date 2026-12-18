@@ -8,6 +8,11 @@ description: >-
 
 # BitTag
 
+<figure class="float-right" style="width: 150px;" markdown>
+![BitTag board, top side, rendered from its layout](https://tag-designs.github.io/hardware/images/boards/BitTagv7-top.png)
+<figcaption>BitTagv7, 17&nbsp;×&nbsp;9&nbsp;mm. <a href="https://tag-designs.github.io/hardware/tags/bittag.html">Board design</a></figcaption>
+</figure>
+
 BitTag records **when a bird is active**. Each second it decides whether the
 bird moved, and it stores those decisions, either one bit per second or
 counted over a minute to five minutes, in its own memory. It is the family
@@ -16,9 +21,10 @@ migration, nocturnal flights, and changes around breeding. It has been used
 with captive and free-living birds to study circadian rhythms, activity
 around migration and egg laying, and when migrating birds fly.
 
-It is the simplest and longest-lived tag in the project, weighing about
-0.64 g without its harness, and runs from a rechargeable coin cell of
-5.5 mAh (230 mg) or 11 mAh (450 mg).
+It is the simplest and longest-lived tag in the project. The board is
+17 × 9 mm and 0.6 mm thick, and the whole tag weighs about 0.64 g without its
+harness. It runs from a rechargeable coin cell of 5.5 mAh (230 mg) or 11 mAh
+(450 mg).
 
 ## How it detects activity
 
