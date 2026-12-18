@@ -29,7 +29,7 @@ bird must be recaptured to get the data.
 | Accelerometer, 3 axes | ±2 to ±16 g, selectable | 0.06 mg per step at ±2 g, up to 0.49 mg at ±16 g | About 1.2 mg rms at 400 Hz; offset ±12 mg typical |
 | Gyroscope, 3 axes | ±125 to ±4000 °/s, selectable | 4.4 to 140 m°/s per step, by range | Offset ±1 °/s typical |
 | Magnetometer, 3 axes | ±2000 µT | About 0.1 µT | 190–450 nT rms; offset ±2 µT after calibration, ±25 µT before |
-| Pressure | 300–1250 hPa | 0.016 Pa | 0.41 Pa rms at the current ×4 oversampling (0.08–0.78 Pa across the sensor's settings); ±6 Pa relative; ±30 Pa absolute before soldering, up to ±75 Pa after; drifts up to ±10 Pa a year |
+| Pressure | 300–1250 hPa | 0.016 Pa | 0.41 Pa rms at the current ×4 oversampling (0.08–0.78 Pa across the sensor's settings); ±6 Pa relative per 10 kPa change (±0.4 Pa per 1 kPa change at 25 °C); ±30 Pa absolute before soldering, up to ±75 Pa after; drifts up to ±10 Pa a year |
 | Temperature | −40 to +85 °C | 0.01 °C | ±0.5 °C |
 | Clock | — | About 1 ms | ±1 ppm, about 4 ms of drift per hour |
 

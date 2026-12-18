@@ -41,7 +41,7 @@ altitude is known. Near sea level, 1 Pa is about 8 cm of altitude.
 | --- | --- | --- | --- |
 | Sensor | ST LPS27HHTW | Bosch BMP585 | Bosch BMP581 |
 | Scatter per reading | 1.85–4.4 Pa, by option (15–35 cm) | 0.41 Pa (3 cm)* | 0.41 Pa (3 cm)* |
-| Relative accuracy | ±2.5 Pa | ±6 Pa | ±6 Pa |
+| Relative accuracy† | ±2.5 Pa over 800–1100 hPa at 25 °C; ±50 Pa at 25–65 °C | ±6 Pa per 10 kPa step, 15–55 °C | ±6 Pa per 10 kPa step, 15–55 °C; ±0.4 Pa per 1 kPa step at 25 °C |
 | Absolute accuracy, after soldering | ±50–100 Pa (4–8 m), plus up to ±50 Pa from soldering | ±60–85 Pa (5–7 m) | up to ±75 Pa (6 m) |
 | Drift per year | up to 100 Pa | up to ±15 Pa | up to ±10 Pa |
 | Temperature accuracy | ±1.5 °C | ±0.55 °C | ±0.5 °C |
@@ -54,6 +54,11 @@ scatter is for the ×4 oversampling the firmware uses now; the sensor ranges fro
 trade oversampling for sample rate. The Bosch sensors are about ten times quieter,
 so they resolve much smaller changes of altitude; all three know absolute
 altitude only to several metres, and the weather moves it more than that.
+†The makers state relative accuracy under different conditions, so this row
+does not compare like with like. ST gives one figure for the whole span from
+800 to 1100 hPa, but only at 25 °C; Bosch gives one for each 10 kPa change
+over 15–55 °C, and for the BMP581 also one for each 1 kPa change (about 80 m of
+altitude) at 25 °C.
 
 ## Using them
 
