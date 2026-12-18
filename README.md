@@ -49,6 +49,10 @@ cmake --build build --target docs        # site into build/site
 | `tikz/`, `tex-images/` | LaTeX sources for the architecture diagrams |
 | `bibliography/` | Zotero exports the reference lists were generated from |
 | `attachments/` | Files kept with the project but not published |
+| `AGENTS.md`, `CLAUDE.md` | Working rules for coding agents in this repository |
+| `hub/` | The project map for agents across all repositories, and the script that links it into the parent folder |
+| `decisions/` | Decision records for the sites and the project, and for decisions that span repositories |
+| `TODO.md` | Open work on the site and across repositories |
 
 ## Which site a page belongs on
 
@@ -115,7 +119,3 @@ kept as the upstream source. A new reference is added by hand.
 **Diagrams.** `cmake --build build --target images-svg` regenerates the TikZ
 diagrams, and needs `pdflatex` and `pdf2svg`. The SVGs are committed, so this
 is only needed when a diagram changes.
-
-**Two known broken links.** The licenses page points at `/lgplv3.txt` and
-`/software_license`, neither of which has ever existed in this repository.
-`check_links.py` reports them; the CI step is non-blocking because of it.
