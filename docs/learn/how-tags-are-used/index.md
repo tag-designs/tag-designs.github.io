@@ -14,9 +14,10 @@ its data and **view** it. The steps are the same for every tag type, and so
 are the tools: a charger, a base that connects a tag to a computer, Tag Monitor
 and Tag View.
 
-To make the steps concrete, this page follows one example through them:
-a BitTag fitted to a dark-eyed junco to record when it is active through a
-winter.
+To make the steps concrete, this page follows one real tag through them: a
+BitTag that recorded an American robin's activity for almost a year, from
+April 2021 to April 2022, including both of its migrations. The data are Alex
+Jahn's.
 
 ## Charge
 
@@ -24,9 +25,10 @@ Every tag runs from a small rechargeable cell, which has to be full before the
 tag is configured. Coin-cell tags charge on the Multicharger; IMUTag charges
 on its base.
 
-*In the example*, the BitTags go on the Multicharger two days before they are
-needed. Each light turns green within hours, but a coin cell is not full until
-it has been held at that voltage for another 48 hours.
+*In the example*, the BitTag's coin cell had to last as long as possible, so
+the tag was charged in full before it was configured. On the Multicharger its
+light turns green within hours, but a coin cell is not full until it has been
+held at that voltage for another 48 hours.
 
 [How to charge a tag](../../use/field/charge.md)
 
@@ -38,12 +40,11 @@ in a base connected to a computer. Tag Monitor estimates how long the battery
 and the memory will last for the settings chosen, and warns if either would
 run out before the schedule ends.
 
-*In the example*, the BitTags log from 1 November to 31 March, counting the
-active seconds in every five minutes, the default. Times are set in UTC. A
-count every minute would fill the memory in about three months, before the end
-of March; at five minutes the run-time estimate shows both the battery and the
-memory lasting well past March, so each tag is started, and Tag Monitor shows
-it waiting for 1 November.
+*In the example*, the BitTag was started on 19 April 2021 with no end date, so
+it would log until its battery ran out. It recorded how active the robin was
+in each five minutes, as a percentage, the default. A count every minute would
+have filled its memory in about three months; at five minutes both the battery
+and the memory last about a year. All times on the tag are in UTC.
 
 [How to configure a tag](../../use/field/configure.md)
 
@@ -59,8 +60,9 @@ back, under its feathers.
 *A dark-eyed junco wearing a tag. The label on top identifies the tag.* Photo:
 Adam Fudickar.
 
-*In the example*, each BitTag is taped as soon as it is started, and given a
-harness of about 42 to 44 mm, the size commonly used on juncos.
+*In the example*, the tag went on an American robin. A robin is larger than a
+junco, so it needs a larger harness, but the tag and the way it is fitted are
+the same.
 
 [How to insulate a tag and fit the harness](../../use/field/insulate-and-harness.md)
 
@@ -70,8 +72,9 @@ When the bird is caught again, the harness is cut away and the tape lifted
 off the contacts with a wooden stick. Only recovered tags give data, so plan
 the number of tags with recapture in mind.
 
-*In the example*, the juncos are recaptured in April. The tags reached the end
-of their schedule on 31 March and stopped logging.
+*In the example*, the robin was caught again on 4 April 2022. The tag had
+logged for 347 days and stopped two days earlier, on 2 April, when its battery
+ran low; everything it recorded up to then was still in its memory.
 
 [How to recover a tag](../../use/field/recover-and-download.md)
 
@@ -81,8 +84,10 @@ Back at the computer, Tag Monitor downloads the tag's whole log into one
 SQLite file. The data stays on the tag until it is erased, so the tag is
 erased for its next use only once the file is safely copied.
 
-*In the example*, each BitTag's winter of activity counts comes off as one
-`.db3` file per tag.
+*In the example*, the log came off in 2022 as a text file, the format the
+software wrote then, and has since been converted to `.db3` with
+[`tag-txt-import`](https://tag-designs.github.io/software/user/cli/tag-txt-import.html).
+A tag downloaded today comes off as a `.db3` file directly.
 
 [How to download the data](../../use/field/recover-and-download.md#download-the-data)
 
@@ -94,8 +99,22 @@ alongside the raw readings it derives views from them, such as altitude from
 pressure on a tag that records it. The same file opens in R, Python or any
 tool that reads SQLite, for the analysis itself.
 
-*In the example*, Tag View plots each junco's activity through the winter, five
-minutes at a time: when it woke and went to roost each day, and how that
-shifted from November to March.
+*In the example*, most days look alike: the robin is active from dawn to dusk
+and still at night. Its migrations stand out. On the evening of 18 November
+2021 it took off at 22:35 UTC and was active almost without a break for nearly
+eleven hours, until it landed at 09:25 the next morning, before dawn.
+
+![Tag View plot of the robin's activity from 17 to 21 November 2021, with an unbroken block at 100 percent through the night of 18 to 19 November](images/robin-fall-migration.png)
+
+*The fall migration: an ordinary day and night on 17 and 18 November, then a
+night of continuous flight.* Data: Alex Jahn.
+
+In spring it flew north in stages, in three flights from 3 to 5 March 2022, of
+about seven and a half, five and two and a half hours.
+
+![Tag View plot of the robin's activity from 2 to 6 March 2022, with three blocks at 100 percent on successive days](images/robin-spring-migration.png)
+
+*The spring migration: three flights in three days, with ordinary activity in
+between.* Data: Alex Jahn.
 
 [How to view the data](../../use/field/visualize.md)
