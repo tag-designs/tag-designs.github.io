@@ -1,7 +1,7 @@
 ---
 type: decision
 status: proposed
-summary: A hardware release is a design change made for fabrication, numbered per design and tagged by category (tag, case, support); an order is one run of a release at one fab, kept in an order database (what, how many, from whom, when, thickness, board text) built from each fab's order history; the release's KiCad sources are its primary artifact and must stand alone; a case releases only when a geometry fingerprint changes; firmware records the board and its assumed release in the image's identity record. Ends with a plan of separate work items; CI's blocking checks are still open.
+summary: A hardware release is a design change made for fabrication, numbered per design and tagged by category (tag, case, support); an order is one run of a release at one fab, kept in an order database (what, how many, from whom, when, thickness, board text, part substitutions made at order time) built from each fab's order history; the release's KiCad sources are its primary artifact and must stand alone; a case releases only when a geometry fingerprint changes; firmware records the board and its assumed release in the image's identity record. Ends with a plan of separate work items; CI's blocking checks are still open.
 ---
 
 # 0014. Hardware releases and orders
@@ -74,10 +74,20 @@ hardware (bases and chargers).
   - how many: ordered and received, and whether assembled;
   - the order spec: layers, **thickness**, finish, via and trace process,
     mask colour, assembly side;
+  - **part substitutions made at order time**: for each, the reference, the
+    MPN the release names, the MPN fitted, who chose it (the fab or us) and
+    why;
   - what the fab received.
 - **The order database is the list of every order.** It is one file, one
   order per entry, and it is the only home of these facts. A release's notes
   and the board pages link to it.
+- **A substitution at order time is part of the order, not a new release.**
+  Fabs, CircuitHub in particular, substitute parts when an order is placed,
+  so the boards received can differ from the release's BOM while the design
+  files do not. The order records it. If the substitution is then adopted
+  into the schematic, that change is a new release. A substitution of a part
+  the contract lists (the processor or a sensor) is flagged, because firmware
+  may depend on it.
 - **The thickness ordered is recorded, not assumed.** The design's thickness
   comes from its `.kicad_pcb`, through `boards.json`, but the fab is told the
   thickness separately. An order whose thickness differs from the design's is
@@ -192,16 +202,26 @@ Each item is a separate piece of work, in this order:
 
 1. **The order database.** Settle its fields (above), its file and format in
    `hardware`, and the layout of the raw downloads in `data/orders/<fab>/`.
-   Add a check that each entry names a known design and that its thickness
-   agrees with `boards.json`.
-2. **CircuitHub's history**, through its MCP server, which has to be connected
-   to Claude Code first. Its orders carry no gerbers: record the spec, the
-   quantities and the KiCad files CircuitHub was given.
+   Add a check that each entry names a known design, that its thickness
+   agrees with `boards.json`, and that each substitution names a reference
+   in the release's BOM.
+2. **CircuitHub's history**, through its MCP server
+   (`https://mcp.circuithub.com/mcp`), connected with read-only access:
+   `list_orders`, `get_order`, `get_bom` and `get_quote_parts`. The server
+   downloads no design or order files, so a CircuitHub order points to the
+   release's KiCad sources rather than keeping files. It has no substitution
+   tool either: substitutions come from comparing each BOM line's approved
+   parts with the release's MPNs.
 3. **JLCPCB's and PCBWay's history**, through Claude in Chrome, signed in to
    each account. For each order: the details page, and the gerber, BOM and CPL
    downloads, into `data/orders/<fab>/<order>/`. A script then turns each
    order's downloads into a database entry, and reads the board text from the
    silkscreen gerber.
+   Items 2 and 3 each add their fab's steps to a `fab-orders` skill in
+   `hardware`, written from what worked during the harvest: how to reach the
+   fab, where its order history and downloads are, what each download
+   contains, and how an order becomes a database entry. The skill is what
+   records a new order afterwards.
 4. **Match orders to releases.** For each order, find the design and the
    commit its files came from, then propose each design's retroactive
    releases. The user confirms them before any `hw/` tag is made.
