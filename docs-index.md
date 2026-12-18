@@ -38,6 +38,7 @@ design document or page.
 - [0009. How Tags Are Used opens with an overview and follows one real tag](decisions/0009-how-tags-are-used-overview-first.md) *(decision)* — How Tags Are Used opens with a figure of the five steps and one short paragraph per step, illustrated with photos of the devices and screenshots of the software, then gives each step in detail; its running example is a real BitTag on an American robin.
 - [0010. Keep three repositories; the project site repository is the hub](decisions/0010-three-repositories-site-is-the-hub.md) *(decision)* — Keep hardware, software and the project site as three repositories, with no monorepo and no submodules; the project site repository is the hub, holding the project map (hub/AGENTS.md, linked into the parent folder) and the decisions that span repositories.
 - [0011. Board facts are published as data](decisions/0011-board-facts-published-as-data.md) *(decision)* — Board sizes, thickness, copper layers, cells and render paths are generated from each board's layout into the hardware site's data/boards.json, and both sites render them through a board() macro instead of typing them.
+- [0012. Firmware board files are checked against a contract from the schematic](decisions/0012-board-contracts.md) *(decision)* — Hardware generates each board's contract (processor pins, nets, the parts on them, alternate functions, datasheets) from its schematic and publishes it; software's board directories name their contract and CI checks each board file against it.
 
 ## Published pages
 
