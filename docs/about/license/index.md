@@ -6,20 +6,18 @@ Copyright &copy; 2018&ndash;2026 The Trustees of Indiana University. Some
 base-firmware files carry their own notice, "Copyright 2018 Geoffrey Brown,
 Licensed under the Apache License, Version 2.0", and remain under that license.
 
-Several of the programs built from that code link components that are available
-only under the GPL. Those programs, as distributed, are therefore covered by the
-[GNU General Public License, version 3](https://www.gnu.org/licenses/gpl-3.0.html):
+The host tools — Tag Programmer, Tag Monitor, Tag Calibrator, Tag View and the
+command-line tools — contain no GPL code and are distributed under the MIT
+License together with the licenses of the third-party components they include.
 
-| Distributed program | GPL component | Its license |
-| --- | --- | --- |
-| Every tag and base-board firmware image | ChibiOS/RT kernel, OS library and Cortex&#8209;M ports | GPL-3.0-only |
-| `sensorviz`, `btviz` | QCustomPlot 2.1.1, statically linked | GPL-3.0-or-later |
-| `qtcalibrate` | Qt Quick 3D and Qt Quick Timeline | GPL-3.0-only |
-
-MIT is compatible with GPL-3.0, so the MIT code can be combined into those
-programs. Each program as a whole is conveyed under GPL-3.0, while the MIT
-grant still applies to the project's own code taken on its own. The remaining
-host programs and the external flash loaders contain no GPL code.
+The firmware is different. Every tag and base-board firmware image includes the
+ChibiOS/RT kernel, OS library and Cortex&#8209;M ports, which are available
+only under the
+[GNU General Public License, version 3](https://www.gnu.org/licenses/gpl-3.0.html)
+(GPL-3.0-only). MIT is compatible with GPL-3.0, so each firmware image as a
+whole is conveyed under GPL-3.0, while the MIT grant still applies to the
+project's own code taken on its own. The external flash loaders contain no GPL
+code.
 
 ## Third-party components
 
@@ -37,29 +35,30 @@ GitHub: the host packages install them as `tag_tools/licenses`, builds that
 install firmware or loaders place them alongside as `licenses/`, and the
 firmware release archive carries them as `firmware/licenses`.
 
-The inventory behind both indexes was taken on 6 October 2026. Each license was
-read from the component's own license file or source header rather than from
-package metadata. The
-[licensing overview](https://github.com/tag-designs/software/blob/main/LICENSES/README.md)
-describes how the notices are organized and kept current.
-
 ## Getting the source
 
-For the programs distributed under the GPL, the complete corresponding source
-is the [software repository](https://github.com/tag-designs/software) at the
-release tag the package was built from — `vX.Y` for the host tools and the
-flash loaders, `fw-vX.Y` for firmware images.
-
-For the host tools that also means the third-party sources the repository
-names: the vcpkg ports at the baseline recorded in `vcpkg-configuration.json`,
-and Qt 6.8.2 from
-[the Qt archive](https://download.qt.io/archive/qt/6.8/6.8.2/single/). For
-firmware it means the [ChibiOS](https://github.com/ChibiOS/ChibiOS) submodule
-at the commit that release tag records, which is also written into each image's
+The complete corresponding source of every program is the
+[software repository](https://github.com/tag-designs/software) at the release
+tag the package was built from: `vX.Y` for the host tools and the flash
+loaders, `fw-vX.Y` for firmware images. For the host tools that includes the
+Rust crates pinned by `host/Cargo.lock` and the vcpkg ports at the baseline in
+`vcpkg-configuration.json`. For firmware it includes the
+[ChibiOS](https://github.com/ChibiOS/ChibiOS) submodule at the commit that
+release tag records, which is also written into each image's
 `*-build-manifest.json`.
 
-Either offer is valid for at least three years from the release date, to anyone
+This offer is valid for at least three years from the release date, to anyone
 who receives the programs.
+
+### Releases up to v3.5
+
+Host releases up to v3.5 shipped Qt applications (`qtmonitor`, `qtprogram`,
+`qtcalibrate` and `sensorviz`), which are no longer built. Two of them
+contained GPL code: `sensorviz` statically linked QCustomPlot
+(GPL-3.0-or-later), and `qtcalibrate` used Qt Quick 3D and Qt Quick Timeline
+(GPL-3.0-only), so as distributed both were covered by GPL-3.0. Their source is
+the software repository at the release tag, together with the Qt release from
+[the Qt archive](https://download.qt.io/archive/qt/) that the tag names.
 
 ## Hardware designs
 
