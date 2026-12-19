@@ -436,9 +436,12 @@ Each a separate piece of work:
    silkscreen, title block and variables; the package, the GitHub release
    and the order recorded with `evidence = "released"`.
 5. **The `fab-orders` skill** rewritten for it: tag, package, upload the
-   package, record, verify by checksum. *Started:* its release steps use
-   `release` and `package`, and orders take `evidence = "released"` and
-   `package`; the plugins' output folders (`jlcpcb/`, `pcbway_production/`,
+   package, record, verify by checksum. *Done as a new skill*: the
+   `board-release` skill in `hardware` makes a release (the review tag
+   required and the design unchanged since, but for its labels; title blocks
+   fixed by `hw_release.py titles --fix`; JLCPCB rotations iterated on
+   drafts; then `release`), and `fab-orders` records the order, with
+   `evidence = "released"` and `package`; the plugins' output folders (`jlcpcb/`, `pcbway_production/`,
    `production/`) are ignored, and the committed ones are to be removed
    once nothing reads them: a release's packages live only as its GitHub
    release's assets.

@@ -37,7 +37,7 @@ follows a symlink for a skill's directory.
     `logic-analyzer`, `debug-tag`, `activity-stand`, `firmware-release`,
     `release-signing`;
   - hardware: `board-design`, `design-review`, `board-figures`, `tag-case`,
-    `fab-orders`.
+    `fab-orders`, `board-release` (added with decision 0016).
 - **A skill that spans repositories lives in the hub**, in
   `hub/skills/`: `publish` (push in dependency order and confirm CI and the
   published data) and `board-contract` (schematic to contract to checked

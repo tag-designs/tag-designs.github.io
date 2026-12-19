@@ -110,6 +110,7 @@ owns the detail:
 | `design-review` | `hardware` | Review a board with kicad-happy and the house helpers, in the house format |
 | `board-figures` | `hardware` | Renders, schematic PDFs, board facts, and their guards |
 | `tag-case` | `hardware` | Make and check a tag's printed base and lid |
+| `board-release` | `hardware` | Release a board: review complete, labels, JLCPCB rotations on drafts, tag, packages, GitHub release |
 | `fab-orders` | `hardware` | Record a fabrication order from the fab's history, and check it |
 | `board-bringup` | `software` | A new board's firmware directory and target, checked against its contract |
 | `runtime-tables` | `software` | Regenerate the run-time tables |
