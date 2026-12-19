@@ -431,7 +431,19 @@ Each a separate piece of work:
    the packager; `boards.json` with each
    board's latest release; the hardware site's workflow fetching the
    assets; `board_3d()` and `<model-viewer>`; retiring the committed figures
-   and their stamps once every documented board has a release.
+   and their stamps once every documented board has a release. *Started*
+   (2026-12-18): the packager makes the documentation from the stamped copy
+   of the tag (schematic PDF, both renders with the `board-docs` settings,
+   STEP, GLB, the outline DXF, `board_outline.scad` and the geometry JSON,
+   which `board_geometry.py --json` now writes), about 55 s a board;
+   `release` always attaches it, `package --docs --upload` adds it to a
+   release tagged before, creating the GitHub release. The design is
+   copied out at its path at the commit with the 3D models it references,
+   so a 2023 release (BitTagNG r1) renders complete. Found: of the 15
+   documented boards, 4 have no tagged release and 10 have changed since
+   their last (some perhaps only by format upgrades or model paths), so
+   until those are released, or the cosmetic changes told apart, a page
+   showing the latest release would show an older board than `main`.
 4. **The first release made this way**, at a design's next order: its
    silkscreen, title block and variables; the package, the GitHub release
    and the order recorded with `evidence = "released"`.
