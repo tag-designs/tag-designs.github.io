@@ -95,7 +95,8 @@ Rules that keep it that way:
   other two sites link to this one.
 - **The other sites look like this one and lead back to it.** They use this
   site's logo and colours, tabs across the top, names of the form
-  "Tag Designs: …", and a first tab, **Project Home**, that comes here. On
+  "Tag Designs: …", and two first tabs that come here: **Project Home**, and
+  **Downloads**, the page listing the latest tools, firmware and boards. On
   the hardware and developer sites the logo comes here too; the software user
   guide's logo stays on its own home, because it is also the help installed
   with the desktop tools and has to work as a standalone manual. Keep them the
@@ -105,8 +106,8 @@ Rules that keep it that way:
 ## Publishing
 
 `.github/workflows/pages.yml` builds and deploys on every push to `main`, and
-every Monday, to pick up run-time tables changed in the `software`
-repository. A manual run from the Actions tab builds only, unless the deploy
+every day, to pick up run-time tables changed in the `software` repository
+and new releases for the Downloads page. A manual run from the Actions tab builds only, unless the deploy
 box is ticked. The family pages need the `software` user guide's
 `data/endurance-tables.json` to be published first.
 

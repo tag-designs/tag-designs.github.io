@@ -18,12 +18,19 @@ which generates them from each board's layout and publishes them with its site
 as data/boards.json. Set BOARDS_JSON to a local path, such as the hardware
 checkout's docs/src/data/boards.json, to build against an unpublished copy.
 
+Releases (the Downloads page) come from the GitHub releases of the software
+and hardware repositories, read at build time; GITHUB_TOKEN, when set, raises
+the API's rate limit. Set RELEASES_JSON to a local file, a JSON object of
+{"software": [...], "hardware": [...]} in the API's own form, to build
+without the network. The production boards come from boards.json.
+
 Macros only run on pages that set `render_macros: true` in front matter.
 """
 
 import functools
 import json
 import os
+import re
 import urllib.request
 from pathlib import Path
 
@@ -165,6 +172,67 @@ def _endurance_tables():
     return _read_json(ENDURANCE_TABLES, "ENDURANCE_TABLES")["tables"]
 
 
+RELEASES_API = "https://api.github.com/repos/tag-designs/{repo}/releases?per_page=100&page={page}"
+
+
+@functools.cache
+def _releases(repo):
+    """A repository's published releases, newest first, as the GitHub API
+    gives them (drafts and prereleases left out)."""
+    if local := os.environ.get("RELEASES_JSON"):
+        data = _read_json_plain(local, "RELEASES_JSON")[repo]
+    else:
+        data, page = [], 1
+        headers = {"Accept": "application/vnd.github+json"}
+        if token := os.environ.get("GITHUB_TOKEN"):
+            headers["Authorization"] = f"Bearer {token}"
+        while True:
+            url = RELEASES_API.format(repo=repo, page=page)
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as r:
+                    batch = json.load(r)
+            except (OSError, ValueError) as e:
+                raise RuntimeError(
+                    f"cannot read {url}: {e}. Set RELEASES_JSON to a local copy to build without it."
+                ) from e
+            data += batch
+            if len(batch) < 100:
+                break
+            page += 1
+    return [r for r in data if not r.get("draft") and not r.get("prerelease")]
+
+
+def _read_json_plain(source, variable):
+    try:
+        with open(source, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError) as e:
+        raise RuntimeError(f"cannot read {source} ({variable}): {e}") from e
+
+
+def _newest(releases, pattern):
+    """The release whose tag matches pattern with the highest version: the
+    pattern's groups, compared as numbers (a group left empty counts as 0)."""
+    best, key = None, None
+    for r in releases:
+        m = re.fullmatch(pattern, r["tag_name"])
+        if m:
+            k = tuple(int(g or 0) for g in m.groups())
+            if key is None or k > key:
+                best, key = r, k
+    return best
+
+
+def _date(release):
+    return release["published_at"][:10]
+
+
+def _assets(release, keep=lambda name: True):
+    return ", ".join(
+        f"[{a['name']}]({a['browser_download_url']})" for a in release["assets"] if keep(a["name"])
+    )
+
+
 def define_env(env):
     @env.macro
     def board(key):
@@ -204,6 +272,46 @@ def define_env(env):
         table = ["| " + " | ".join(row[i].strip() for i in keep) + " |" for row in rows]
         note = [line for line in lines if line.strip() and not line.startswith("|")]
         return "\n".join(table + [""] + note)
+
+    @env.macro
+    def latest_software(kind):
+        """The newest host tools (kind "host") or firmware ("firmware")
+        release: its tag, date and link, and its downloads."""
+        pattern = {"host": r"v(\d+)\.(\d+)(?:\.(\d+))?", "firmware": r"fw-v(\d+)\.(\d+)(?:\.(\d+))?"}[kind]
+        r = _newest(_releases("software"), pattern)
+        if not r:
+            raise ValueError(f"no {kind} release in tag-designs/software")
+        if kind == "host":
+            files = _assets(r)
+        else:
+            files = _assets(r, lambda n: not n.startswith("qualification-"))
+        return f"[{r['tag_name']}]({r['html_url']}), {_date(r)}: {files}"
+
+    @env.macro
+    def production_boards():
+        """A table of the board each tag family builds now (production = true
+        in the hardware repository's boards.toml) and its latest release."""
+        data = _boards()
+        rows = []
+        hardware = _releases("hardware")
+        for key, b in data["boards"].items():
+            if not b.get("production"):
+                continue
+            design = b["pcb"].split("/")[-2]
+            r = _newest(hardware, rf"hw/tag/{re.escape(design)}/r(\d+)")
+            page = _board(key)["page_url"]
+            if r:
+                # No date: the releases tagged retroactively (decision 0016)
+                # were published long after their boards were made.
+                release = f"[{r['tag_name'].rsplit('/', 1)[1]}]({r['html_url']})"
+                files = _assets(r, lambda n: n.endswith(("-schematic.pdf", ".step", "-outline.dxf")))
+            else:
+                release, files = "not yet released", ""
+            rows.append([b["family"], f"[{b['name']}]({page})", release, files])
+        if not rows:
+            raise ValueError("no board in boards.json is marked production")
+        rows.sort()
+        return _table(["Family", "Board", "Latest release", "Files"], rows)
 
     @env.macro
     def materials(step):

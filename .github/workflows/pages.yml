@@ -7,11 +7,12 @@ name: Build and deploy Pages
 on:
   push:
     branches: [main]
-  # The tag family pages' run-time tables are read at build time from the
-  # software user guide (see main.py), so they change without a push here.
-  # A weekly rebuild picks them up; it runs an hour before the link check.
+  # The tag family pages' run-time tables (from the software user guide) and
+  # the Downloads page's releases (from GitHub) are read at build time (see
+  # main.py), so they change without a push here. A daily rebuild picks them
+  # up, so a new release is listed within a day.
   schedule:
-    - cron: "23 6 * * 1"
+    - cron: "23 6 * * *"
   workflow_dispatch:
     inputs:
       deploy:
@@ -57,6 +58,10 @@ jobs:
       # failure rather than a warning nobody reads.
       - name: Build
         run: mkdocs build --strict
+        env:
+          # The Downloads page reads the GitHub releases; a token raises the
+          # API's rate limit.
+          GITHUB_TOKEN: ${{ github.token }}
 
       # Every relative reference resolves, so a new broken one fails the
       # build rather than being reported and ignored.

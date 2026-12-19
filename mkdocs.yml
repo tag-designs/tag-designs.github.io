@@ -37,7 +37,8 @@ theme:
     # Styled tooltips for title attributes, e.g. the sourcing shown when
     # hovering over a tools and supplies thumbnail (main.py).
     - content.tooltips
-    # One tab per audience: Learn, Use, Design, About. A section's index.md
+    # One tab per audience: Learn, Use, Design, About; and Downloads, the latest
+    # releases, always one click away. A section's index.md
     # is its landing page, so each tab opens on a page saying what is in it.
     - navigation.tabs
     - navigation.indexes
@@ -185,6 +186,7 @@ nav:
       - Hardware Documentation: https://tag-designs.github.io/hardware/
     - Firmware and Host Software: https://tag-designs.github.io/software/developer/
     - Designing a Custom Tag: design/custom-tag/index.md
+  - Downloads: downloads/index.md
   - About:
     - Licenses: about/license/index.md
     - Acknowledgement: about/acknowledgement.md

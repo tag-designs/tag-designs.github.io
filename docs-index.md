@@ -78,6 +78,10 @@ design document or page.
 
 - [Repositories and Builds](docs/design/repositories/index.md) *(page)* — The three repositories in the tag-designs organization, what each holds, and which you need to use tags, build firmware, fabricate boards or assemble tags.
 
+### downloads
+
+- [Downloads](docs/downloads/index.md) *(page)* — The latest releases to download: the desktop and command-line tools, the tag firmware, and the design of the board each tag family builds now.
+
 ### Learn
 
 - [Learn](docs/learn/index.md) *(page)* — What archival tags are, why songbirds need tags under a gram, and the tag families this project has built.
