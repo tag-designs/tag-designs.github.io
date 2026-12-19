@@ -39,6 +39,12 @@ Board sizes and renders on the family pages work the same way: `main.py`'s
 layout. `BOARDS_JSON` points a build at a local copy, such as
 `../hardware/docs/src/data/boards.json`.
 
+The Downloads page reads the software and hardware repositories' GitHub
+releases (`RELEASES_JSON` points at a local copy; `GITHUB_TOKEN` raises the
+API's rate limit). And `search_merge.py`, a hook, adds the hardware and
+software sites' published search indexes to this site's, so its search box
+finds their pages too; `SEARCH_MERGE=off` builds without them.
+
 Through CMake, matching the rest of the project:
 
 ```sh

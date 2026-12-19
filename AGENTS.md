@@ -33,7 +33,8 @@ python3 check_links.py <site-dir>
 Both must pass before a commit: `--strict` fails on a bad internal link or a
 page missing from `nav`, and `check_links.py` resolves every relative reference
 in the built site, including the raw-HTML ones MkDocs does not check. The
-build reads the published run-time tables and board facts over the network.
+build reads the published run-time tables, board facts, releases and the
+other sites' search indexes over the network.
 
 ## Rules
 

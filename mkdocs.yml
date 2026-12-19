@@ -80,6 +80,11 @@ markdown_extensions:
   - pymdownx.tabbed:
       alternate_style: true
 
+# Adds the hardware and software sites' pages to this site's search; see
+# search_merge.py. Hooks run after the plugins, so the search index exists.
+hooks:
+  - search_merge.py
+
 plugins:
   - search
   # Renders the tag-building tools and supplies from a CSV; see main.py.
