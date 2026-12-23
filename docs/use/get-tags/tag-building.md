@@ -8,13 +8,6 @@ render_macros: true
 
 # Building Tags from PCBs
 
-!!! warning "Work in progress"
-
-    This procedure is being written and is not yet complete enough to build
-    tags from on its own. The hardware site's
-    [Board Assembly](https://tag-designs.github.io/hardware/assembly/index.html)
-    procedure, written for BitTag, covers the same bench work and is
-    being merged into this page.
 
 <!-- The tools and supplies tables below are generated from materials.yaml by
      the macros in main.py at the repository root. Edit the YAML, not this page. -->
@@ -39,7 +32,7 @@ labeled prior to use with a convenient two character code.  We use Brother Ptouc
 
 3) Programming
 
-Tags are programmed using the tagprogram application.  The use of this is described in the software manual pages.  For the current discussion, the important detail is that, when programming a tag, the previously applied label is supplied.  The programmer stores this in a CSV file along with the tag UUID, the specific firmware that was programmed onto the tag, and the results of running the on-chip tests.
+Tags are programmed using the tagprogram application.  The use of this is described in the [software manual pages](https://tag-designs.github.io/software/user/apps/tagprogram.html).  For the current discussion, the important detail is that, when programming a tag, the previously applied label is supplied.  The programmer stores this in a CSV file along with the tag UUID, the specific firmware that was programmed onto the tag, and the results of running the on-chip tests -- this CSV file is created by tagprogram.
 
 Before programming a batch of tags, you can select (and create) a new file for storing the data (Station->Choose Record File).  The stored data include the tag label (which you supply), the tag type, the unique id, test results, and other data about the tag and its firmware.  This record is useful if a tag loses its label or there are issues in use.  After assembling the tag with a battery, you should rerun the tests with tagprogram (no need to reprogram) to synchronize its clock and ensuring that the assembly process did not damage the tag.
 
@@ -53,14 +46,14 @@ Before programming a batch of tags, you can select (and create) a new file for s
 
 ## 2. Coat PCB
 
-Once a tag is labeled and programmed, it is necessary to coat the tag with a conformal coating specifically used for electronics.  We use a urethane based coating, which is harder and more durable than acrylic or silicone alternatives.  This coating requires curing at 65C to be fully hardened.  Before coating, it is essential to protect areas of the tag that should not be coated. These areas include the battery contacts (batteries must be applied later because 65C is too hot for them), the 6 test points used to communicate with tags through the base, and pressure sensor ports.
+Once a tag is labeled and programmed, it is necessary to coat the tag with a conformal coating specifically used for electronics.  We use a urethane based coating, which is harder and more durable than acrylic or silicone alternatives.  This coating requires curing at 80C for 16 hours to be fully hardened.  Before coating, it is essential to protect areas of the tag that should not be coated. These areas include the battery contacts (batteries must be applied later because 80C is too hot for them), the 6 test points used to communicate with tags through the base, and pressure sensor ports.
 
 For masking, we use green 3M 233+ masking tape -- typically 3mm (1/8") wide. This tape was developed for automotive painting and is easy to remove without leaving a residue.  The following figure illustrates two tags with their contact areas masked (note that the removal of excess fiberglass seems poorly done).  On the lower tag, the pressure sensor with its open round port is clear.
 
 ![masked tags](tools/images/masked_tags.jpg)
 
 It is important that the pressure sensor ports be covered to protect them from the coating material.  To do this we buy common rubber (or vinyl) "end caps."  These are much longer than needed so we cut off the tip for use.
-The PresTags have an lps27 pressure sensor and a 2mm end cap is a good fit.  The UIUC tags have a bmp585 pressure sensor that requires a 3mm end cap.
+The PresTags have an lps27 pressure sensor and a 2mm end cap is a good fit.  Alternatively, one might use 3mm kapton dots.
 
 ![end caps](tools/images/modified_end_cap.jpg)
 
@@ -178,146 +171,3 @@ Using the tagprogram application, retest each tag recording the test results in 
 
 The full list is also available as a YAML file: [materials.yaml](materials.yaml).
 
-## To merge: from the hardware site's Board Assembly
-
-<!-- Temporary. Material from hardware/docs/src/assembly/index.md that this
-     page does not yet cover, grouped by the step it belongs to, for merging
-     by hand. Delete each block once merged, and this section when empty;
-     then the hardware page becomes a link here. -->
-
-The hardware site's
-[Board Assembly](https://tag-designs.github.io/hardware/assembly/index.html)
-page, adapted from the field team's *Preparing Bit Tags* (March to July 2023),
-covers the same work for BitTag. What it has that this page does not yet is
-collected below, by step, with the photos left on that page. Where the two
-disagree, both versions are given.
-
-??? note "Before you start: the bench"
-
-    - A temperature-controlled iron with a fine tip: a Hakko FX-951 with a
-      T15 ILS fine-point tip, set to 750 °F.
-    - Leaded rosin-core solder, 24 gauge (0.02–0.025 in); a Kester 952-D6 flux
-      pen; Chem-Wik Lite 0.025 in solder wick.
-    - Fume extraction beside the iron (Xytronic 426DLX), or a fume hood.
-    - Magnification, and a non-conductive work surface such as a manila folder
-      or cardboard.
-    - Ceramic-tipped tweezers, to avoid metal-to-metal contact with the board.
-    - Keep a working amount of flux remover in a small jar with a lid.
-
-??? note "1. Prepare PCB: why filing matters, labels, and the first drift check"
-
-    - **Filing.** A board with rough edges will not seat properly in the
-      programming base. File each side flat.
-    - **Labels.** Two-digit codes on a Brother P-touch. *Disagrees with this
-      page:* the hardware page uses black type on 9 mm white tape; this page
-      prefers white on black. Its tips: 9 pt font (Helvetica works), about
-      three spaces between codes so there is room to cut, and underlining to
-      show the reading direction. Stick the label on the processor, the large
-      chip on the battery side; position it with tweezers, and peel the
-      backing with an x-acto blade. **Orient every label the same way**: it
-      costs nothing now and saves confusion in the field.
-    - **Programming.** *Disagrees with this page:* the hardware page programs
-      with STM32CubeProgrammer (Connect, Erase, then download the BitTag `.elf`)
-      or a shell script; this page uses Tag Programmer.
-    - **First drift check.** After programming, check that the clock drift is
-      small and the self-test reports All Passed. Some drift at this stage is
-      normal; drift still present at the final check, after coating, means
-      something is wrong with the tag.
-
-??? note "2. Coat PCB: dipping, drying, supplies, and removing hangers"
-
-    - Dip to submerge fully, hold 3–4 seconds, and let it drip back into the
-      jar for a couple of seconds before hanging over paper towel.
-    - *Disagrees with this page:* the hardware page dries tags overnight, or
-      about eight hours, "not more than 24 hours; less is better", and has no
-      heat cure. This page waits 24 hours, then cures at 80 °C for 17 hours.
-    - *Disagrees with this page:* the hardware page says the MG Chemicals
-      urethane is no longer sold in small quantities, and suggests Techspray
-      2104-12S, brushed rather than dipped: two thickish coats a side, 30–60
-      minutes apart. This page uses MG Chemicals 4223F in 55 ml bottles.
-    - Clean the lip of the jar with flux cleaner before closing it. Decant a
-      working amount from a large jar into a small one for dipping, to keep
-      the rest clean.
-    - **Removing the hanger:** snip one short wire close to the tag and the
-      other part way up, then wiggle the wire gently free. The tag can break
-      here.
-    - A second coat after a couple of hours adds durability at the cost of
-      some weight.
-
-??? note "3. Prepare Batteries: Kapton wrap, and other insulation methods"
-
-    **Kapton wrap**, the hardware page's main method. Use Kapton tape wider
-    than the battery.
-
-    1. Stand the battery with its terminals flat on the table, pointing up.
-    2. Lay a strip of Kapton over the round face, clear of the terminals,
-       holding it by the ends. Do not cut it too long: it curls and sticks to
-       itself.
-    3. Pick the battery up by the terminals and trim the tape into a T with
-       sharp sewing scissors.
-    4. Fold the top down, then the sides, smoothing as you go, so the tape
-       just overlaps on the back with nothing standing up at the corners.
-    5. Rub the edges down and check that no tape touches the terminals.
-
-    Keep fingers off the adhesive; position it with tweezers or a wooden
-    stick. **Tape must not touch the battery terminals.**
-
-    **Liquid electrical tape, painted.** Piloted on two tags and worked well:
-    fold thin masking tape over the terminals, hold the battery by them, and
-    paint the rest. Workable after about an hour; overnight is better. A
-    second coat may be worth trying if the weight allows (untested).
-
-    **Liquid electrical tape, dipped.** As on this page. *Disagrees with this
-    page:* the hardware page thins it with a few drops of naphtha, this page
-    with acetone.
-
-    **Clear polyurethane varnish**, brushed on, was suggested to help bind
-    everything together. Untested.
-
-??? note "4. Final Assembly: soldering the battery"
-
-    - Apply flux to the battery attachment points first.
-    - Hold the battery with about an inch of masking tape wrapped around the
-      back of the tag by the battery stem (the "diving board"), working in
-      your hand rather than on the bench, with the terminals over the copper
-      contacts.
-    - Heat a terminal on its contact for 5–10 seconds, touch the solder, and
-      withdraw it once it flows. Spread it with the iron until the contact
-      carries a thin, even layer.
-    - Press near the terminals as you lift the iron: pressure at the far end of
-      the battery lifts the terminals off the contacts.
-    - It is fine to leave the first side imperfect, do the second, and come
-      back.
-    - Check: terminals flat, contacts fully covered, no clumps, terminals far
-      enough down the tag to maximize contact, solder shiny and smooth. Lift
-      excess with clean solder wick, cutting off the used length each time.
-    - **Minimize heating time**, and keep the tip clean of excess solder.
-
-??? note "5. Test and Record Parameters: reject criterion and records"
-
-    - **The final drift check is a reject criterion.** If the clock has
-      drifted a lot since the tag was programmed, do not use the tag.
-    - The hardware page keeps a spreadsheet with one row per tag: label code,
-      UUID, board version, firmware version (the repository hash), and
-      battery type. Tag Programmer's record file may already cover this.
-    - **Keep the firmware version the same across all tags in an
-      experiment.**
-
-??? note "New section: replacing a battery"
-
-    Use a wider iron tip (T12 DL32).
-
-    1. Lay copper wick over the contacts and heat it with the iron, cutting
-       fresh wick as it loads up.
-    2. Once enough solder is gone, hold the tag in your hand, apply the iron to
-       the terminals, and push the old battery off with a little pressure.
-    3. Clean the contacts: they need not be bare copper, but should carry only
-       a thin layer of solder.
-    4. Clean the area with flux cleaner (urethane remover also works), then
-       attach the new battery as in Final Assembly.
-
-??? note "New section: handling"
-
-    - Keep tags in separate bags once a battery is attached.
-    - Unplug the base before removing a tag from it, especially during final
-      setup before deployment.

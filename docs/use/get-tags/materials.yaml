@@ -48,7 +48,7 @@
 - item: Microscope (boom, zoom)
   kind: tool
   steps: [4]
-  image: boommicroscope.png
+  image: boommicroscope.jpeg
 
 - item: Needle-nose pliers (small)
   kind: tool
@@ -98,6 +98,7 @@
   supplier: Tag Designs
   part_number: —
   url: tools/index.md#assembly-of-bases-and-chargers
+  image: tagbase.jpg
 
 - item: Scissors (small, sharp)
   kind: tool
@@ -234,15 +235,17 @@
   kind: supply
   steps: [2]
   supplier: MG Chemicals
-  part_number: 824-100ML
-  url: https://www.digikey.com/en/products/detail/mg-chemicals/824-100ML/14563350
+  part_number: 824-1L
+  url: https://www.digikey.com/en/products/detail/mg-chemicals/824-1L/9181284
+  image: 824-1L_sml.jpg
 
 - item: Liquid tape
   kind: supply
   steps: [3]
-  supplier: Performix
-  part_number: LT14023
-  url: https://www.amazon.com/dp/B000LNKIFS
+  supplier: Gardner Bender
+  part_number: LTB-400
+  url: https://www.amazon.com/dp/B000FPAN2K
+  image: liquidtape.jpeg
 
 - item: Mixing tips, 25 ml
   kind: supply
@@ -258,6 +261,7 @@
   supplier: Bertech
   part_number: NPF-9-M
   url: https://www.digikey.com/en/products/detail/bertech/NPF-9-M/11680808
+  image: nitrile.webp
 
 - item: Rubber end caps
   kind: supply
@@ -278,6 +282,7 @@
   supplier: Chemtronics
   part_number: 60-1-5
   url: https://www.digikey.com/en/products/detail/chemtronics/60-1-5/306969
+  image: solderwick.webp
 
 - item: TZe tape, black with white letters
   kind: supply
@@ -286,6 +291,7 @@
   supplier: Brother
   part_number: TZe-315
   url: https://www.amazon.com/dp/B004I2H13A
+  image: ptouchtape.webp
 
 - item: Urethane coating
   kind: supply
@@ -294,3 +300,11 @@
   part_number: 4223F-55ML
   url: https://www.digikey.com/en/products/detail/mg-chemicals/4223F-55ML/11495043
   image: 4223f.jpg
+
+- item: Kapton (polyimide) dots
+  kind: supply
+  steps: [2]
+  supplier: Polymertape.com
+  part_number: 1/8" Kapton Dots
+  url: https://polymertape.com/products/polymide-dots?variant=32227320102996
+  image: kaptondots.avif
