@@ -10,8 +10,6 @@ Delete an item when it is done.
 
 ## Site
 
-- **Stub the hardware Board Assembly page** once Building Tags is finished:
-  only after the user says so ([decision 0006](decisions/0006-building-tags-is-authoritative.md)).
 - **A Tag Monitor screenshot for the Download step** on How Tags Are Used,
   beside the recovery photo ([decision 0009](decisions/0009-how-tags-are-used-overview-first.md)).
 - **Weights for PresTag, UIUC Tag and IMUTag** on their family pages. Only

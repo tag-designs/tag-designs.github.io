@@ -168,7 +168,7 @@ nav:
     # the configuration and the sensor data, set out on the section's index.
     - Get Tags:
       - use/get-tags/index.md
-      - Building Tags (wip): use/get-tags/tag-building.md
+      - Building Tags: use/get-tags/tag-building.md
       - Calibration: use/get-tags/calibration.md
       - Tools and Supplies (legacy): use/get-tags/tools/index.md
     - Preparing Tags for Flight:
